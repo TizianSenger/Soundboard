@@ -61,7 +61,7 @@ export async function runUiTest({ window, connection, hotkeys, startUrl, rendere
     await cdp('Profiler.startPreciseCoverage', { callCount: true, detailed: true });
     await window.loadURL(startUrl);
     say('Page loaded, coverage recording');
-    const page = createPage(webContents);
+    const page = createPage(webContents, window);
     const api = async (pathname) => {
         const response = await fetch(new URL(pathname, backend.baseUrl), { headers: { 'X-Soundboard-Token': backend.token } });
         return response.json();

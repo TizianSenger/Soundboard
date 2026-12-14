@@ -135,17 +135,16 @@ export function openGridDialog(app, board) {
 // ---------- mini mode bar ----------
 
 /**
- * The small bar of mini mode: shows when the mouse is over the window - a grip to move it, the page with arrows to
- * switch, and the way back. Escape leads back too.
+ * The bar of mini mode, always visible: a grip with the page name to move the window, arrows to switch pages, and the
+ * way back. Escape leads back too.
  */
 export function createMiniBar(root, app) {
     const name = h('span', { class: 'mini-bar__name', dataset: { testid: 'mini-page' } });
     root.append(
-        h('span', { class: 'mini-bar__grip', title: t('mini.drag') }, icon('grip')),
+        h('span', { class: 'mini-bar__grip', title: t('mini.drag'), dataset: { testid: 'mini-grip' } }, icon('grip'), name),
         h('button', { class: 'icon-btn', title: t('mini.prev'), dataset: { testid: 'mini-prev' }, onclick: () => app.stepBoard(-1) }, icon('left')),
-        name,
         h('button', { class: 'icon-btn', title: t('mini.next'), dataset: { testid: 'mini-next' }, onclick: () => app.stepBoard(1) }, icon('right')),
-        h('button', { class: 'icon-btn', title: t('mini.exit'), dataset: { testid: 'mini-exit' }, onclick: () => app.setMiniMode(false) }, icon('expand')));
+        h('button', { class: 'icon-btn mini-bar__exit', title: t('mini.exit'), dataset: { testid: 'mini-exit' }, onclick: () => app.setMiniMode(false) }, icon('expand')));
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && app.state.miniMode) app.setMiniMode(false);
     });

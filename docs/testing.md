@@ -45,6 +45,11 @@ Ein fehlgeschlagener Schritt hinterlässt `target/ui-test/fail-<nr>.png`; die n�
 Beim Arbeiten an einem Schritt: `set SOUNDBOARD_UI_UNTIL=9` vor `test.bat ui` – dann laufen nur die ersten neun
 (ohne Coverage-Schwelle).
 
+**Echte Windows-Klicks:** An den wichtigsten Stellen (eine Taste im normalen und im Mini-Modus, der Zurück-Button im
+Mini-Modus) klickt der Test mit der echten Maus (`user32.dll`) und fragt Windows vorher per `WM_NCHITTEST`, ob der Punkt
+zur Seite gehört. Synthetische Klicks umgehen Windows – eine Ziehfläche (`-webkit-app-region: drag`), die alle Klicks
+schluckt, fällt nur so auf. Während des Tests bewegt sich deshalb kurz die Maus.
+
 Der Treiber wartet vor jedem Klick, bis das Ziel stillsteht und keine Einblend-Animation mehr läuft (Menüs und Dialoge
 klappen per `clip-path` auf). Den Sprachwechsel, der die Seite neu lädt, übersteht die Coverage, weil vorher ein
 Schnappschuss genommen und alle Schnappschüsse vereinigt werden.

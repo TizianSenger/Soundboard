@@ -154,6 +154,7 @@ let wasMaximized = false;
 function setMiniMode({ on, width = 520, height = 340 }) {
     if (!mainWindow) return false;
     if (on) {
+        mainWindow.focus();
         if (!normalBounds) {
             wasMaximized = mainWindow.isMaximized();
             if (wasMaximized) mainWindow.unmaximize();

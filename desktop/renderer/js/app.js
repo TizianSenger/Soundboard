@@ -454,7 +454,8 @@ export class App {
         const board = this.board();
         const gap = keySize * 0.16;
         const width = board.cols * keySize + (board.cols - 1) * gap + keySize * 0.9;
-        const height = board.rows * keySize + (board.rows - 1) * gap + keySize * 1.25;
+        // + the mini bar at the top (34 px)
+        const height = board.rows * keySize + (board.rows - 1) * gap + keySize * 1.25 + 34;
         this.store.set({ miniMode: on, editMode: false, selectedSlot: null });
         document.body.classList.toggle('is-mini', on);
         await this.bridge.window.setMini({ on, width, height });

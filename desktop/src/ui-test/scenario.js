@@ -37,6 +37,10 @@ export const steps = [
                 .filter((element) => getComputedStyle(element).webkitAppRegion === 'drag' && !element.closest('#titlebar'))
                 .map((element) => element.id || element.className));
             check(dragRegions.length === 0, `only the title bar may be a drag region, not: ${dragRegions.join(', ')}`);
+            // And a click with the real Windows mouse reaches a key.
+            await page.realClick(key(0));
+            await page.waitFor(`${key(0)}.is-playing`, { message: 'a real mouse click plays a key' });
+            await page.click('[data-testid="stop-all"]');
         }
     },
     {
@@ -431,22 +435,32 @@ export const steps = [
             await page.waitFor(async () => alwaysOnTop(), { message: 'the window is always on top' });
             check(windowSize()[0] < 900, `the window is small (${windowSize()})`);
             check(!(await page.evaluate(() => Boolean(document.querySelector('.toolbar').offsetParent))), 'no toolbar in mini mode');
-            check(await page.evaluate(() => getComputedStyle(document.querySelector('.key')).webkitAppRegion) === 'no-drag', 'keys stay clickable');
-            await page.click(key(1));
-            await page.waitFor(`${key(1)}.is-playing`, { message: 'a key plays in mini mode' });
+            // Windows hit-testing: a drag region swallows clicks and hovering. Only the grip may be one, and the way back
+            // must be visible without hovering.
+            const dragRegions = await page.evaluate(() => [...document.querySelectorAll('body *')]
+                .filter((element) => element.getClientRects().length && getComputedStyle(element).webkitAppRegion === 'drag' && !element.closest('.mini-bar__grip'))
+                .map((element) => element.id || element.className));
+            check(dragRegions.length === 0, `only the grip may be a drag region in mini mode, not: ${dragRegions.join(', ')}`);
+            check(await page.evaluate(() => {
+                const exit = document.querySelector('[data-testid="mini-exit"]');
+                const rect = exit.getBoundingClientRect();
+                return getComputedStyle(exit.parentElement).opacity === '1' && rect.top >= 0 && rect.bottom <= window.innerHeight
+                    && document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)?.closest('[data-testid="mini-exit"]') !== null;
+            }), 'the way back is visible and on top without hovering');
+            await page.realClick(key(1));
+            await page.waitFor(`${key(1)}.is-playing`, { message: 'a real mouse click plays a key in mini mode' });
             await page.click('[data-testid="stop-all"]').catch(() => {});
             await page.rightClick(key(1));
             check(!(await page.exists('[data-testid="menu"]')), 'no context menu in mini mode');
             await page.click(key(14));
             check(!(await page.exists('.inspector.is-open')), 'no editor in mini mode');
-            await page.evaluate(() => document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })));
             const first = await page.text('[data-testid="mini-page"]');
             await page.click('[data-testid="mini-next"]');
             await page.waitFor(async () => (await page.text('[data-testid="mini-page"]')) !== first, { message: 'the next page' });
             await page.click('[data-testid="mini-prev"]');
             await page.waitFor(async () => (await page.text('[data-testid="mini-page"]')) === first);
-            await page.click('[data-testid="mini-exit"]');
-            await page.waitGone('body.is-mini');
+            await page.realClick('[data-testid="mini-exit"]');
+            await page.waitGone('body.is-mini', { message: 'a real mouse click on "back" leaves mini mode' });
             await page.waitFor(async () => !alwaysOnTop(), { message: 'not on top any more' });
             check(windowSize()[0] >= 1100, 'the window has its size back');
             await page.click('[data-testid="mini-enter"]');
