@@ -1,290 +1,333 @@
 {
   "sounds": {
-    "Effects/airhorn.wav": {
-      "name": "Air Horn",
-      "icon": "📯",
-      "color": "#ff3d6e",
-      "tags": [
-        "hype",
-        "horn"
-      ]
-    },
-    "Effects/boom.wav": {
-      "name": "Boom",
-      "icon": "💥",
-      "color": "#ff6b4a",
-      "tags": [
-        "meme",
-        "dramatic"
-      ]
-    },
-    "Effects/rimshot.wav": {
-      "name": "Ba Dum Tss",
-      "icon": "🥁",
+    "Reactions/applause.mp3": {
+      "name": "Applause",
+      "icon": "👏",
       "color": "#ffcf5c",
       "tags": [
-        "joke",
-        "drums"
+        "crowd",
+        "win"
+      ],
+      "featured": true
+    },
+    "Reactions/booing.mp3": {
+      "name": "Booing",
+      "icon": "👎",
+      "color": "#ff3d6e",
+      "tags": [
+        "crowd",
+        "fail"
+      ],
+      "featured": true
+    },
+    "Reactions/crowd-laugh.mp3": {
+      "name": "Crowd Laugh",
+      "icon": "😂",
+      "color": "#ffcf5c",
+      "tags": [
+        "laugh",
+        "crowd"
+      ],
+      "featured": true
+    },
+    "Reactions/cartoon-laugh.mp3": {
+      "name": "Cartoon Laugh",
+      "icon": "🤣",
+      "color": "#ff9f43",
+      "tags": [
+        "laugh"
       ]
     },
-    "Effects/sad-trombone.wav": {
+    "Reactions/evil-laugh.mp3": {
+      "name": "Evil Laugh",
+      "icon": "😈",
+      "color": "#c86bfa",
+      "tags": [
+        "laugh",
+        "villain"
+      ],
+      "featured": true
+    },
+    "Reactions/clown-laugh.mp3": {
+      "name": "Clown Laugh",
+      "icon": "🤡",
+      "color": "#ff5c8a",
+      "tags": [
+        "laugh"
+      ]
+    },
+    "Reactions/baby-laugh.mp3": {
+      "name": "Baby Laugh",
+      "icon": "👶",
+      "color": "#f9f871",
+      "tags": [
+        "laugh",
+        "cute"
+      ]
+    },
+    "Reactions/sad-trombone.mp3": {
       "name": "Sad Trombone",
       "icon": "😢",
       "color": "#9b5de5",
       "tags": [
         "fail",
         "meme"
-      ]
+      ],
+      "featured": true
     },
-    "Effects/victory.wav": {
-      "name": "Victory",
-      "icon": "🏆",
-      "color": "#2ee6a6",
+    "Reactions/ba-dum-tss.mp3": {
+      "name": "Ba Dum Tss",
+      "icon": "🥁",
+      "color": "#ff7a1a",
       "tags": [
-        "win",
-        "fanfare"
-      ]
+        "joke",
+        "drums"
+      ],
+      "featured": true
     },
-    "Effects/dramatic.wav": {
-      "name": "Dun Dun Dunnn",
+    "Reactions/wilhelm-scream.mp3": {
+      "name": "Wilhelm Scream",
       "icon": "😱",
+      "color": "#ff3d6e",
+      "tags": [
+        "scream",
+        "meme",
+        "movie"
+      ],
+      "featured": true
+    },
+    "Reactions/scream.mp3": {
+      "name": "Scream",
+      "icon": "🙀",
       "color": "#e84a8a",
       "tags": [
-        "dramatic",
-        "suspense"
+        "scream"
       ]
     },
-    "Effects/bonk.wav": {
-      "name": "Bonk",
-      "icon": "🔨",
-      "color": "#ff9f43",
-      "tags": [
-        "meme",
-        "hit"
-      ]
-    },
-    "Effects/record-scratch.wav": {
-      "name": "Record Scratch",
-      "icon": "💿",
+    "Reactions/wolf-whistle.mp3": {
+      "name": "Wolf Whistle",
+      "icon": "😏",
       "color": "#ff5c8a",
       "tags": [
-        "stop",
-        "meme"
+        "whistle"
       ]
     },
-    "Effects/crickets.wav": {
-      "name": "Crickets",
-      "icon": "🦗",
+    "Reactions/kiss.mp3": {
+      "name": "Kiss",
+      "icon": "💋",
+      "color": "#ff5c8a",
+      "tags": [
+        "cute"
+      ]
+    },
+    "Reactions/burp.mp3": {
+      "name": "Burp",
+      "icon": "🤢",
       "color": "#7bd389",
       "tags": [
-        "awkward",
-        "silence"
+        "gross",
+        "funny"
       ]
     },
-    "Effects/drumroll.wav": {
-      "name": "Drumroll",
+    "Reactions/fart.mp3": {
+      "name": "Fart",
+      "icon": "💨",
+      "color": "#d4a373",
+      "tags": [
+        "gross",
+        "funny"
+      ]
+    },
+    "Effects/drum-roll.mp3": {
+      "name": "Drum Roll",
       "icon": "🪘",
       "color": "#ff9f43",
       "tags": [
         "suspense",
         "drums"
+      ],
+      "featured": true
+    },
+    "Effects/explosion.mp3": {
+      "name": "Explosion",
+      "icon": "💥",
+      "color": "#ff6b4a",
+      "tags": [
+        "boom"
       ]
     },
-    "Effects/ding.wav": {
-      "name": "Ding",
+    "Effects/gong.mp3": {
+      "name": "Gong",
       "icon": "🔔",
       "color": "#ffcf5c",
       "tags": [
-        "correct",
-        "notification"
+        "bell"
       ]
     },
-    "Effects/error.wav": {
-      "name": "Error",
+    "Effects/cymbal-crash.mp3": {
+      "name": "Cymbal Crash",
+      "icon": "✨",
+      "color": "#f9f871",
+      "tags": [
+        "drums"
+      ]
+    },
+    "Effects/cash-register.mp3": {
+      "name": "Cash Register",
+      "icon": "💰",
+      "color": "#2ee6a6",
+      "tags": [
+        "money",
+        "win"
+      ],
+      "featured": true
+    },
+    "Effects/wrong-buzzer.mp3": {
+      "name": "Wrong Buzzer",
       "icon": "❌",
       "color": "#ff3d6e",
       "tags": [
-        "wrong",
-        "fail"
-      ]
+        "fail",
+        "quiz"
+      ],
+      "featured": true
     },
-    "Effects/laser.wav": {
-      "name": "Laser",
-      "icon": "⚡",
-      "color": "#c86bfa",
+    "Effects/win.mp3": {
+      "name": "Win",
+      "icon": "🏆",
+      "color": "#ffcf5c",
       "tags": [
-        "scifi",
-        "shoot"
+        "win",
+        "game"
       ]
     },
-    "Effects/whoosh.wav": {
-      "name": "Whoosh",
-      "icon": "💨",
-      "color": "#a8a29e",
+    "Effects/achievement.mp3": {
+      "name": "Achievement",
+      "icon": "🎮",
+      "color": "#2ee6a6",
       "tags": [
-        "transition"
+        "win",
+        "game"
       ]
     },
-    "Effects/bass-drop.wav": {
-      "name": "Bass Drop",
-      "icon": "🔊",
-      "color": "#ff3d6e",
+    "Effects/horn-stab.mp3": {
+      "name": "Horn Stab",
+      "icon": "📯",
+      "color": "#ff7a1a",
       "tags": [
         "hype",
-        "bass"
+        "dramatic"
       ]
     },
-    "Effects/coin.wav": {
-      "name": "Coin",
-      "icon": "🪙",
+    "Effects/referee-whistle.mp3": {
+      "name": "Referee Whistle",
+      "icon": "🟨",
       "color": "#f9f871",
       "tags": [
-        "game",
-        "reward"
+        "whistle",
+        "sport"
       ]
     },
-    "Effects/pop.wav": {
-      "name": "Pop",
-      "icon": "🫧",
-      "color": "#2ee6a6",
-      "tags": [
-        "ui",
-        "short"
-      ]
-    },
-    "Voice Lines/bruh.wav": {
-      "name": "Bruh",
-      "icon": "😐",
-      "color": "#d4a373",
-      "tags": [
-        "meme",
-        "reaction"
-      ]
-    },
-    "Voice Lines/sheesh.wav": {
-      "name": "Sheesh",
-      "icon": "🥶",
-      "color": "#ff9f43",
-      "tags": [
-        "meme",
-        "hype"
-      ]
-    },
-    "Voice Lines/emotional-damage.wav": {
-      "name": "Emotional Damage",
-      "icon": "💔",
+    "Effects/police-siren.mp3": {
+      "name": "Police Siren",
+      "icon": "🚨",
       "color": "#ff3d6e",
       "tags": [
-        "meme",
-        "roast"
+        "alarm"
       ]
     },
-    "Voice Lines/lets-go.wav": {
-      "name": "Let's Go",
-      "icon": "🚀",
-      "color": "#2ee6a6",
-      "tags": [
-        "hype"
-      ]
-    },
-    "Voice Lines/skill-issue.wav": {
-      "name": "Skill Issue",
-      "icon": "🎮",
-      "color": "#c86bfa",
-      "tags": [
-        "gaming",
-        "roast"
-      ]
-    },
-    "Voice Lines/gg-easy.wav": {
-      "name": "GG Easy",
-      "icon": "🏁",
-      "color": "#ffcf5c",
-      "tags": [
-        "gaming"
-      ]
-    },
-    "Voice Lines/nice.wav": {
-      "name": "Nice",
-      "icon": "👌",
-      "color": "#2ee6a6",
-      "tags": [
-        "reaction"
-      ]
-    },
-    "Voice Lines/sus.wav": {
-      "name": "Sus",
-      "icon": "🤨",
-      "color": "#ff6b4a",
-      "tags": [
-        "meme",
-        "reaction"
-      ]
-    },
-    "Voice Lines/oh-nein.wav": {
-      "name": "Oh nein",
-      "icon": "😬",
-      "color": "#ff3d6e",
-      "tags": [
-        "meme",
-        "fail"
-      ]
-    },
-    "Voice Lines/laeuft-bei-dir.wav": {
-      "name": "Läuft bei dir",
-      "icon": "😎",
-      "color": "#2ee6a6",
-      "tags": [
-        "jugendwort",
-        "reaction"
-      ]
-    },
-    "Voice Lines/digga-was.wav": {
-      "name": "Digga, was?",
-      "icon": "😳",
-      "color": "#ffcf5c",
-      "tags": [
-        "reaction"
-      ]
-    },
-    "Voice Lines/ehrenmann.wav": {
-      "name": "Ehrenmann",
-      "icon": "🫡",
-      "color": "#9b5de5",
-      "tags": [
-        "jugendwort"
-      ]
-    },
-    "Voice Lines/ich-bin-raus.wav": {
-      "name": "Ich bin raus",
-      "icon": "🚪",
+    "Effects/glass-break.mp3": {
+      "name": "Glass Break",
+      "icon": "🍷",
       "color": "#a8a29e",
       "tags": [
-        "reaction"
+        "crash"
       ]
     },
-    "Voice Lines/was-ist-hier-los.wav": {
-      "name": "Was ist hier los",
-      "icon": "🤯",
-      "color": "#e84a8a",
+    "Effects/punch.mp3": {
+      "name": "Punch",
+      "icon": "👊",
+      "color": "#ff6b4a",
       "tags": [
-        "reaction"
+        "hit",
+        "funny"
       ]
     },
-    "Voice Lines/mega.wav": {
-      "name": "Mega",
-      "icon": "🤩",
-      "color": "#f9f871",
+    "Effects/boing.mp3": {
+      "name": "Boing",
+      "icon": "🌀",
+      "color": "#c86bfa",
       "tags": [
-        "hype"
+        "funny",
+        "cartoon"
       ]
     },
-    "Voice Lines/kein-plan.wav": {
-      "name": "Kein Plan",
-      "icon": "🤷",
+    "Effects/thunder.mp3": {
+      "name": "Thunder",
+      "icon": "⛈️",
+      "color": "#9b5de5",
+      "tags": [
+        "dramatic",
+        "weather"
+      ]
+    },
+    "Effects/magic.mp3": {
+      "name": "Magic",
+      "icon": "🪄",
+      "color": "#c86bfa",
+      "tags": [
+        "cartoon"
+      ]
+    },
+    "Effects/ufo.mp3": {
+      "name": "UFO",
+      "icon": "🛸",
+      "color": "#2ee6a6",
+      "tags": [
+        "scifi",
+        "cartoon"
+      ]
+    },
+    "Effects/knock-knock.mp3": {
+      "name": "Knock Knock",
+      "icon": "🚪",
       "color": "#d4a373",
       "tags": [
-        "reaction"
+        "door"
+      ]
+    },
+    "Animals/rooster.mp3": {
+      "name": "Rooster",
+      "icon": "🐓",
+      "color": "#ff9f43",
+      "tags": [
+        "morning"
+      ]
+    },
+    "Animals/goat.mp3": {
+      "name": "Goat",
+      "icon": "🐐",
+      "color": "#d4a373",
+      "tags": [
+        "funny"
+      ]
+    },
+    "Animals/meow.mp3": {
+      "name": "Meow",
+      "icon": "🐱",
+      "color": "#ffcf5c",
+      "tags": [
+        "cat",
+        "cute"
+      ]
+    },
+    "Animals/cat-hiss.mp3": {
+      "name": "Cat Hiss",
+      "icon": "😾",
+      "color": "#ff6b4a",
+      "tags": [
+        "cat",
+        "angry"
       ]
     }
   }

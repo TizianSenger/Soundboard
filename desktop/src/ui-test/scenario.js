@@ -178,13 +178,13 @@ export const steps = [
     {
         name: 'the library is searched and filtered, favorites are marked',
         async run({ page }) {
-            await page.typeInto('[data-testid="library-search"]', 'bruh');
-            await page.waitFor(async () => (await page.count('.sound')) === 1, { message: 'one sound for "bruh"' });
+            await page.typeInto('[data-testid="library-search"]', 'trombone');
+            await page.waitFor(async () => (await page.count('.sound')) === 1, { message: 'one sound for "trombone"' });
             await page.typeInto('[data-testid="library-search"]', 'nichts-gibt-es-hier');
             await page.waitFor('[data-testid="library-empty"]');
             await page.typeInto('[data-testid="library-search"]', '');
-            await page.click('[data-category="Voice Lines"]');
-            await page.waitFor(async () => (await page.count('.library__group-name')) === 1, { message: 'only the voice lines' });
+            await page.click('[data-category="Animals"]');
+            await page.waitFor(async () => (await page.count('.library__group-name')) === 1, { message: 'only the animals' });
             await page.click('[data-category="__favorites__"]');
             await page.waitFor('[data-testid="library-empty"]');
             await page.click('[data-category="__all__"]');
@@ -211,14 +211,14 @@ export const steps = [
     {
         name: 'library sounds are dragged onto keys and double-clicked onto the selected key',
         async run({ page }) {
-            await page.typeInto('[data-testid="library-search"]', 'bruh');
+            await page.typeInto('[data-testid="library-search"]', 'goat');
             await page.waitFor(async () => (await page.count('.sound')) === 1);
             const id = await page.evaluate(() => document.querySelector('.sound').dataset.sound);
             await page.drag(sound(id), key(4));
-            await page.waitFor(async () => (await page.text(`${key(4)} .key__label`)) === 'Bruh', { message: 'Bruh on key 5' });
+            await page.waitFor(async () => (await page.text(`${key(4)} .key__label`)) === 'Goat', { message: 'Goat on key 5' });
             await page.click(key(2));
             await page.doubleClick(`${sound(id)} .sound__name`);
-            await page.waitFor(async () => (await page.text(`${key(2)} .key__label`)) === 'Bruh', { message: 'Bruh on the selected key 3' });
+            await page.waitFor(async () => (await page.text(`${key(2)} .key__label`)) === 'Goat', { message: 'Goat on the selected key 3' });
             await page.click(`${sound(id)} [data-testid="sound-more"]`);
             await page.click('[data-testid="menu-assign"]');
             await page.typeInto('[data-testid="library-search"]', '');
@@ -255,6 +255,66 @@ export const steps = [
             const broken = await page.evaluate(() => [...document.querySelectorAll('.sound')].find((row) => row.textContent.includes('kaputt'))?.dataset.sound);
             await page.click(`${sound(broken)} [data-testid="sound-play"]`);
             await page.waitFor(async () => (await page.evaluate(() => [...document.querySelectorAll('.toast')].some((t) => t.textContent.includes('preview')))), { message: 'a broken sound is reported' });
+        }
+    },
+    {
+        name: 'sounds are imported from a link: a sound file, a page with a sound, a link dropped on a key',
+        async run({ page, api }) {
+            const http = await import('node:http');
+            const rate = 8000;
+            const wav = Buffer.alloc(44 + rate * 2);
+            wav.write('RIFF', 0); wav.writeUInt32LE(36 + rate * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16);
+            wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(rate, 24); wav.writeUInt32LE(rate * 2, 28);
+            wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(rate * 2, 40);
+            for (let i = 0; i < rate; i++) wav.writeInt16LE(Math.round(Math.sin((i / rate) * 2 * Math.PI * 330) * 9000), 44 + i * 2);
+            const server = http.createServer((request, response) => {
+                if (request.url.endsWith('.wav')) {
+                    response.writeHead(200, { 'Content-Type': 'audio/wav' });
+                    response.end(wav);
+                } else if (request.url.startsWith('/instant/')) {
+                    response.writeHead(200, { 'Content-Type': 'text/html' });
+                    response.end('<html><button onclick="play(\'/media/sounds/vine-boom.wav\')">Vine Boom</button></html>');
+                } else {
+                    response.writeHead(404).end();
+                }
+            });
+            await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+            const base = `http://127.0.0.1:${server.address().port}`;
+            try {
+                await page.click('[data-testid="library-link"]');
+                await page.typeInto('[data-testid="dialog-input"]', `${base}/sounds/Link%20Sound.wav`);
+                await page.click('[data-testid="dialog-confirm"]');
+                await page.waitFor(async () => (await api('api/library')).some((s) => s.name === 'Link Sound'), { message: 'a sound file by link' });
+                await page.click('[data-testid="library-link"]');
+                await page.typeInto('[data-testid="dialog-input"]', `${base}/instant/vine-boom/`);
+                await page.click('[data-testid="dialog-confirm"]');
+                await page.waitFor(async () => (await api('api/library')).some((s) => s.name === 'vine-boom'), { message: 'the sound of a web page' });
+                await page.click('[data-testid="library-link"]');
+                await page.typeInto('[data-testid="dialog-input"]', `${base}/nothing`);
+                await page.click('[data-testid="dialog-confirm"]');
+                await page.waitFor(async () => (await page.evaluate(() => [...document.querySelectorAll('.toast--error')].some((t) => t.textContent.includes('404')))), { message: 'a bad link is reported' });
+                // a link dragged from the browser onto a free key
+                const free = await page.evaluate(() => document.querySelector('.device__grid .key--empty')?.dataset.slot);
+                await page.evaluate((slot, link) => {
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.setData('text/uri-list', link);
+                    const target = document.querySelector(`[data-testid="key-${slot}"]`);
+                    target.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer }));
+                    target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer }));
+                }, free, `${base}/drop/Dropped.wav`);
+                await page.waitFor(async () => (await page.text(`[data-testid="key-${free}"] .key__label`)) === 'Dropped', { message: 'a dropped link lands on the key' });
+                // and one dropped on the library
+                await page.evaluate((link) => {
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.setData('text/uri-list', link);
+                    const target = document.querySelector('#library');
+                    target.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer }));
+                    target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer }));
+                }, `${base}/drop/Library%20Drop.wav`);
+                await page.waitFor(async () => (await api('api/library')).some((s) => s.name === 'Library Drop'), { message: 'a link dropped on the library' });
+            } finally {
+                server.close();
+            }
         }
     },
     {

@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.soundboard.layout.LayoutStore;
 import com.soundboard.library.LibraryService;
 import com.soundboard.library.LibraryService.SoundChanges;
+import com.soundboard.library.UrlImporter;
 import com.soundboard.model.LibrarySound;
 
 /** The sound library: list, import, rename/tag/favorite, delete, and the audio files themselves. */
@@ -29,10 +30,23 @@ public class LibraryController {
 
     private final LibraryService library;
     private final LayoutStore layouts;
+    private final UrlImporter importer;
 
-    public LibraryController(LibraryService library, LayoutStore layouts) {
+    public LibraryController(LibraryService library, LayoutStore layouts, UrlImporter importer) {
         this.library = library;
         this.layouts = layouts;
+        this.importer = importer;
+    }
+
+    /** What the window sends to import a sound from a link. */
+    public record LinkImport(String url, String category) {
+    }
+
+    /** Downloads the sound behind a link (a file, or a page with a sound on it) into the user's library. */
+    @PostMapping("/import-url")
+    public LibrarySound importUrl(@RequestBody LinkImport request) throws IOException, InterruptedException {
+        UrlImporter.Download download = importer.fetch(request.url());
+        return library.add(download.fileName(), request.category(), download.stream());
     }
 
     @GetMapping

@@ -178,7 +178,8 @@ test('API client: token, JSON, uploads, errors', async () => {
         'GET api/library/x/file': { bytes: new ArrayBuffer(4) },
         'GET api/images': { json: [] },
         'POST api/images': { status: 500, text: 'boom' },
-        'DELETE api/images/i': { status: 204 }
+        'DELETE api/images/i': { status: 204 },
+        'POST api/library/import-url': { json: { id: 'u', name: 'bruh' } }
     });
     const api = createApi({ baseUrl: 'http://127.0.0.1:9/', token: 'tok', fetch });
     assert.deepEqual(await api.health(), { status: 'ok' });
@@ -204,6 +205,8 @@ test('API client: token, JSON, uploads, errors', async () => {
     await assert.rejects(api.uploadImage(new File([], 'p.png')), /HTTP 500/);
     await api.deleteImage('i');
     assert.equal(api.imageUrl('i'), 'http://127.0.0.1:9/api/images/i/file?token=tok');
+    assert.deepEqual(await api.importUrl('https://x.org/a.mp3', 'Memes'), { id: 'u', name: 'bruh' });
+    assert.equal(fetch.calls.at(-1).init.body, '{"url":"https://x.org/a.mp3","category":"Memes"}');
 });
 
 test('API client: backend not reachable', async () => {

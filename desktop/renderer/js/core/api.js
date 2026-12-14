@@ -49,6 +49,8 @@ export function createApi({ baseUrl, token, fetch: doFetch = globalThis.fetch.bi
 
         listLibrary: () => request('api/library'),
         importSound: (file, category) => upload('api/library', file, { category }),
+        /** Downloads the sound behind a link (a sound file, or a page with one) into the library. */
+        importUrl: (url, category) => request('api/library/import-url', { method: 'POST', json: { url, category } }),
         updateSound: (id, changes) => request(`api/library/${encodeURIComponent(id)}`, { method: 'PATCH', json: changes }),
         deleteSound: (id) => request(`api/library/${encodeURIComponent(id)}`, { method: 'DELETE' }),
         /** The sound's file as bytes, to decode for playing. */

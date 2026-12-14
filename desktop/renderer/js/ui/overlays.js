@@ -76,9 +76,9 @@ export async function confirmDialog({ title, text, confirm = t('dialog.ok'), dan
 }
 
 /** Asks for a text - resolves to the trimmed text, or null when cancelled or empty. */
-export async function promptDialog({ title, label, value = '', confirm = t('dialog.save') }) {
+export async function promptDialog({ title, label, value = '', confirm = t('dialog.save'), maxLength = 60 }) {
     const answer = await openModal((close) => {
-        const input = h('input', { class: 'input', value, autofocus: true, maxLength: 60, dataset: { testid: 'dialog-input' } });
+        const input = h('input', { class: 'input', value, autofocus: true, maxLength, dataset: { testid: 'dialog-input' } });
         const submit = () => close(input.value.trim() || null);
         input.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') submit();

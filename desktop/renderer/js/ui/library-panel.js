@@ -1,11 +1,12 @@
 // library-panel.js - The sound library on the right: search, categories, favorites, listen, drag onto keys, import your
 // own sounds (they stay in your library for good), rename, re-categorize, delete.
 
-import { h, replaceChildren } from './dom.js';
+import { h, linkOf, replaceChildren } from './dom.js';
 import { icon } from './icons.js';
 import { showMenu } from './overlays.js';
 import { DRAG_SOUND } from './deck.js';
 import { ALL, FAVORITES, categoriesOf, filterSounds, groupByCategory } from '../core/library-filter.js';
+import { promptDialog } from './overlays.js';
 import { formatBytes } from '../core/format.js';
 import { firstFreeSlot } from '../core/layout-ops.js';
 import { t } from '../core/i18n.js';
@@ -34,7 +35,9 @@ export function createLibraryPanel(root, app) {
         list,
         h('div', { class: 'dropzone' },
             h('span', {}, t('library.drop')),
-            h('button', { class: 'btn btn--primary', onclick: () => fileInput.click(), dataset: { testid: 'library-import' } }, icon('upload'), t('library.import')),
+            h('div', { class: 'row' },
+                h('button', { class: 'btn btn--primary', onclick: () => fileInput.click(), dataset: { testid: 'library-import' } }, icon('upload'), t('library.import')),
+                h('button', { class: 'btn', onclick: importLink, dataset: { testid: 'library-link' } }, icon('link'), t('library.importLink'))),
             fileInput));
 
     function importCategory() {
@@ -44,6 +47,11 @@ export function createLibraryPanel(root, app) {
 
     function importInto(files) {
         if (files.length) app.importFiles(files, { category: importCategory() });
+    }
+
+    async function importLink() {
+        const url = await promptDialog({ title: t('library.linkTitle'), label: t('library.linkLabel'), value: '', confirm: t('library.linkImport'), maxLength: 2000 });
+        if (url) app.importFromUrl(url, { category: importCategory() });
     }
 
     function renderChips() {
@@ -160,7 +168,7 @@ export function createLibraryPanel(root, app) {
 
     // Files dropped anywhere on the panel are imported.
     root.addEventListener('dragover', (event) => {
-        if (!event.dataTransfer.types.includes('Files')) return;
+        if (!event.dataTransfer.types.includes('Files') && !event.dataTransfer.types.includes('text/uri-list')) return;
         event.preventDefault();
         root.classList.add('is-drop-target');
     });
@@ -169,9 +177,11 @@ export function createLibraryPanel(root, app) {
     });
     root.addEventListener('drop', (event) => {
         root.classList.remove('is-drop-target');
-        if (!event.dataTransfer.files?.length) return;
+        const link = linkOf(event.dataTransfer);
+        if (!event.dataTransfer.files?.length && !link) return;
         event.preventDefault();
-        importInto([...event.dataTransfer.files]);
+        if (event.dataTransfer.files?.length) importInto([...event.dataTransfer.files]);
+        else app.importFromUrl(link, { category: importCategory() });
     });
 
     app.store.subscribe((_state, changed) => {
@@ -182,3 +192,4 @@ export function createLibraryPanel(root, app) {
     renderChips();
     renderList();
 }
+

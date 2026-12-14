@@ -318,6 +318,24 @@ export class App {
         return imported;
     }
 
+    /** Downloads the sound behind a link into the library; with {@code slot}, it goes onto that key (or the next free). */
+    async importFromUrl(url, { slot = -1, category } = {}) {
+        const waiting = toast(t('library.linkLoading'));
+        let sound;
+        try {
+            sound = await this.api.importUrl(url, category);
+        } catch (error) {
+            toast(error.message, { type: 'error' });
+            return null;
+        } finally {
+            waiting.remove();
+        }
+        this.store.set({ library: [...this.state.library, sound] });
+        if (slot >= 0) this.changeBoard((board) => ops.fillFreeSlots(board, [sound], slot).board);
+        toast(t('sound.imported', { name: sound.name }), { type: 'success' });
+        return sound;
+    }
+
     async #updateSound(id, changes) {
         try {
             const changed = await this.api.updateSound(id, changes);

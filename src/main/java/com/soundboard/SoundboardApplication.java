@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SoundboardApplication {
 
     public static void main(String[] args) {
+        // Downloads ("import from link") go through the Windows proxy settings, like the browser.
+        System.setProperty("java.net.useSystemProxies", "true");
         SpringApplication.run(SoundboardApplication.class, args);
     }
 }

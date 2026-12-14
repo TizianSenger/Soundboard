@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -117,6 +118,32 @@ class ApiTest {
 
         mvc.perform(delete("/api/library/" + id).header(HEADER, TOKEN)).andExpect(status().isNoContent());
         mvc.perform(delete("/api/library/" + id).header(HEADER, TOKEN)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void importFromALink() throws Exception {
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/bruh.mp3", exchange -> {
+            exchange.getResponseHeaders().add("Content-Type", "audio/mpeg");
+            exchange.sendResponseHeaders(200, 3);
+            exchange.getResponseBody().write(new byte[]{1, 2, 3});
+            exchange.close();
+        });
+        server.start();
+        try {
+            String link = "http://127.0.0.1:" + server.getAddress().getPort() + "/bruh.mp3";
+            mvc.perform(post("/api/library/import-url").header(HEADER, TOKEN).contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"url\":\"" + link + "\",\"category\":\"Memes\"}"))
+                    .andExpect(jsonPath("$.name").value("bruh"))
+                    .andExpect(jsonPath("$.category").value("Memes"))
+                    .andExpect(jsonPath("$.size").value(3));
+            mvc.perform(post("/api/library/import-url").header(HEADER, TOKEN).contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"url\":\"ftp://nope\"}"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error").exists());
+        } finally {
+            server.stop(0);
+        }
     }
 
     @Test

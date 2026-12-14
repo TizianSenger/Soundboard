@@ -1,7 +1,7 @@
 // deck.js - The device with its keys in the middle. Press a key to play it; in edit mode a click opens it in the editor.
 // Drop a library sound or audio files on a key to put them there; drag keys onto each other (edit mode) to swap them.
 
-import { h, replaceChildren } from './dom.js';
+import { h, linkOf, replaceChildren } from './dom.js';
 import { icon, playModes } from './icons.js';
 import { showMenu } from './overlays.js';
 import { keyAt, voiceId } from '../core/layout-ops.js';
@@ -191,7 +191,7 @@ export function createDeck(root, app) {
     });
     grid.addEventListener('dragend', () => grid.querySelectorAll('.is-dragging').forEach((e) => e.classList.remove('is-dragging')));
 
-    const accepts = (event) => ['Files', DRAG_SOUND, DRAG_SLOT].some((type) => event.dataTransfer?.types.includes(type));
+    const accepts = (event) => ['Files', 'text/uri-list', DRAG_SOUND, DRAG_SLOT].some((type) => event.dataTransfer?.types.includes(type));
     grid.addEventListener('dragover', (event) => {
         const slot = slotOf(event.target);
         if (slot === null || !accepts(event)) return;
@@ -210,6 +210,7 @@ export function createDeck(root, app) {
         event.stopPropagation();
         const data = event.dataTransfer;
         if (data.files?.length) app.importFiles([...data.files], { slot });
+        else if (linkOf(data)) app.importFromUrl(linkOf(data), { slot });
         else if (data.getData(DRAG_SOUND)) app.assignSound(slot, data.getData(DRAG_SOUND));
         else if (data.getData(DRAG_SLOT) !== '') app.swapKeys(Number(data.getData(DRAG_SLOT)), slot);
     });

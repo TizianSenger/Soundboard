@@ -183,6 +183,7 @@ public class LibraryService {
         sound.icon = entry.icon == null ? "" : entry.icon;
         sound.color = Text.isColor(entry.color) ? entry.color : "";
         sound.tags = entry.tags == null ? new ArrayList<>() : cleanTags(entry.tags);
+        sound.featured = entry.featured;
         try {
             sound.size = Files.size(file);
         } catch (IOException e) {

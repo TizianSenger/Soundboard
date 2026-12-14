@@ -11,7 +11,7 @@ Jede Stufe hat eine **Coverage-Schwelle**, unter der sie fehlschlägt:
 
 | Stufe | Werkzeug | Was | Schwelle | Bericht |
 |-------|----------|-----|----------|---------|
-| Java-Backend | JUnit 5, Spring MockMvc, JaCoCo 0.8.12 | Stores, Bibliothek, Generator, REST-API mit Token & CORS | 85 % Zeilen | `target/site/jacoco/index.html` |
+| Java-Backend | JUnit 5, Spring MockMvc, JaCoCo 0.8.12 | Stores, Bibliothek, Link-Import, REST-API mit Token & CORS | 85 % Zeilen | `target/site/jacoco/index.html` |
 | JS-Units | `node:test` (in Node eingebaut) | `desktop/src/*` (Hauptprozess) und `renderer/js/core/*` | 90 % Zeilen/Funktionen, 80 % Zweige | Konsole |
 | UI-Test | Electron + Chrome DevTools Protocol | die echte App, durchgeklickt | 80 % der Zeilen in `renderer/js` | `target/ui-test/report.txt`, `coverage.json`, Screenshots |
 
@@ -22,7 +22,7 @@ Stand: Java 97 %, JS-Units 100 %, UI-Test 97 % (24 Schritte).
 - `LibraryServiceTest`, `LayoutStoreTest`, `ImageStoreTest` arbeiten auf einem `@TempDir` mit einer kleinen
   Test-Bibliothek (`TestFiles.bundledLibrary`).
 - `ApiTest` startet den Spring-Kontext mit MockMvc und prüft jeden Endpunkt inkl. Token-Pflicht und CORS-Preflight.
-- `DemoSoundsTest` prüft, dass jeder synthetisierte Sound ein gültiges, hörbar lautes WAV ist.
+- `UrlImporterTest` lädt von einem kleinen Webserver im Test: Audiodatei, Seite mit Sound, Fehlerfälle.
 
 ## JavaScript-Units
 

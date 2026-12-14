@@ -61,7 +61,10 @@ class LayoutStoreTest {
             sound.name = "S" + i;
             many.add(sound);
         }
-        assertEquals(LayoutStore.STARTER_KEYS, LayoutStore.firstStart(many).boards.get(0).keys.size());
+        many.get(25).featured = true;
+        Layout layout = LayoutStore.firstStart(many);
+        assertEquals(LayoutStore.STARTER_KEYS, layout.boards.get(0).keys.size());
+        assertEquals("s25", layout.boards.get(0).keys.get(0).soundId, "featured sounds come first");
     }
 
     @Test

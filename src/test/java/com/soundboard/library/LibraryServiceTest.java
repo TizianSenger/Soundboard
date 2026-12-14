@@ -43,6 +43,7 @@ class LibraryServiceTest {
         assertEquals("Effekte", horn.category);
         assertEquals("📯", horn.icon);
         assertEquals(List.of("hype"), horn.tags);
+        assertTrue(horn.featured);
         assertEquals(4, horn.size);
         assertEquals(LibrarySound.BUNDLED, horn.source);
         assertTrue(horn.id.startsWith("b-"));

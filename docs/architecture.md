@@ -92,7 +92,8 @@ umbenannt); eine unlesbare Datei wird als `.broken-<Zeit>` beiseitegelegt statt 
 | `ImageStore`      | Bilder für Tasten                                                                               |
 | `JsonFiles`       | Atomares Lesen/Schreiben der JSON-Dateien                                                       |
 | `TokenInterceptor`| Nur Anfragen mit dem Token                                                                      |
-| `DemoSounds` / `LibraryGenerator` | Synthetisiert die mitgelieferten Effekte                                        |
+| `UrlImporter`     | „Import per Link“: lädt eine Audiodatei oder findet sie auf einer Webseite                     |
+| `ParentWatch`     | Beendet das Backend, wenn das Fenster weg ist                                                   |
 
 IDs mitgelieferter Sounds (`b-<hash des Pfads>`) bleiben über Updates gleich – Tasten behalten ihren Sound, solange die
 Datei denselben Pfad in `library/` hat.

@@ -17,6 +17,8 @@ public class LibrarySound {
     public String color = "";
     public String source = USER;
     public boolean favorite;
+    /** A shipped sound the first page starts with (library.json "featured"). */
+    public boolean featured;
     public long size;
     public long createdAt;
     /** Where the file is: below the user library, or below the bundled library (forward slashes). */

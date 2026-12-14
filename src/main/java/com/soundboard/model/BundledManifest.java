@@ -16,5 +16,7 @@ public class BundledManifest {
         public String icon;
         public String color;
         public List<String> tags;
+        /** Put on the first page on the very first start. */
+        public boolean featured;
     }
 }

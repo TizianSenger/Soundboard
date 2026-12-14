@@ -32,7 +32,7 @@ public final class TestFiles {
         Files.writeString(root.resolve("notes.txt"), "not a sound");
         Files.writeString(root.resolve("library.json"), """
                 {"sounds": {"Effekte/horn.wav": {"name": "Air Horn", "icon": "📯", "color": "#ff3d71",
-                 "tags": ["Hype", "hype", " "]}}}""");
+                 "tags": ["Hype", "hype", " "], "featured": true}}}""");
         return root;
     }
 }

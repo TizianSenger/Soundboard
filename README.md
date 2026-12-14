@@ -19,7 +19,6 @@ denselben Versionen und demselben Abhängigkeits-Setup wie AIHelper, damit es au
 | Installer bauen + installieren | `release.bat -Install`  |
 | Alle Tests mit Coverage        | `test.bat`              |
 | Hängende Instanz beenden       | `stop.bat`              |
-| Mitgelieferte Sounds neu bauen | `generate-library.bat`  |
 
 Der erste `start.bat` lädt Electron (einmalig, ~140 MB, auch hinter dem Firmen-Proxy) und kompiliert das Backend –
 danach startet die App in wenigen Sekunden.
@@ -32,10 +31,12 @@ danach startet die App in wenigen Sekunden.
 - **Editor** (Bearbeiten-Modus oder Rechtsklick) – Beschriftung, Emoji oder eigenes Bild, Farbe, Sound, Lautstärke,
   Modus, Ausblenden, globaler Hotkey.
 - **Globale Hotkeys** – funktionieren auch, wenn ein Spiel oder OBS im Vordergrund ist; dazu ein Hotkey „Alles stoppen“.
-- **Bibliothek** – mitgelieferte Effekte und Sprüche, Suche (auch ohne Umlaute), Kategorien, Favoriten, Vorhören.
-  Per Drag & Drop auf Tasten ziehen oder doppelklicken.
+- **Bibliothek** – über 30 echte, frei lizenzierte Aufnahmen (Applaus, Buhrufe, Lacher, Sad Trombone, Ba Dum Tss,
+  Wilhelm Scream, Trommelwirbel, Buzzer …), Suche (auch ohne Umlaute), Kategorien, Favoriten, Vorhören. Per Drag & Drop
+  auf Tasten ziehen oder doppelklicken.
 - **Eigene Sounds** – Audiodateien auf die Bibliothek oder direkt auf eine Taste ziehen (MP3, WAV, OGG, FLAC, M4A, AAC,
-  Opus, WebM). Sie werden pro Windows-Benutzer dauerhaft gespeichert, umbenannt, einsortiert oder gelöscht.
+  Opus, WebM) – oder **per Link**: Link zu einer Audiodatei oder Soundbutton-Seite einfügen bzw. aus dem Browser
+  draufziehen. Eigene Sounds werden pro Windows-Benutzer dauerhaft gespeichert, umbenannt, einsortiert oder gelöscht.
 - **Audio-Routing** – Ausgabegerät wählbar (z. B. ein virtuelles Kabel für Discord/Teams/OBS) plus „Mithören“ auf einem
   zweiten Gerät.
 - **Seiten** – anlegen, umbenennen, Symbol, Raster, duplizieren, verschieben, löschen.
@@ -93,6 +94,7 @@ mit PowerShell – angemeldet mit dem Windows-Konto wie der Browser – und prü
 
 ## Lizenzen der Sounds
 
-Die mitgelieferten Sounds sind selbst erzeugt: Effekte werden in Java synthetisiert (`DemoSounds.java`), die Sprüche mit
-den Windows-Sprachausgaben gesprochen (`scripts\generate-library.ps1`). Wenn du heruntergeladene Sounds in `library/`
-legst, achte darauf, dass du sie weitergeben darfst – sie landen in jedem Installer.
+Die mitgelieferten Sounds sind echte Aufnahmen von Wikimedia Commons unter CC0, Public Domain oder CC BY – Quellen,
+Urheber und Lizenzen stehen in [`library/CREDITS.md`](library/CREDITS.md). Was du selbst in `library/` legst, landet in
+jedem Installer und im Repository: nur Sounds, die du weitergeben darfst. Meme-/TikTok-Sounds für dich selbst holst du
+am besten per Link-Import in der App – die landen nur in deiner eigenen Bibliothek.

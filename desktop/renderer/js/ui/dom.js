@@ -52,3 +52,9 @@ export function fitInWindow(x, y, width, height, margin = 8) {
         top: Math.max(margin, Math.min(y, window.innerHeight - height - margin))
     };
 }
+
+/** A web link dragged from the browser, or null. */
+export function linkOf(dataTransfer) {
+    const link = (dataTransfer?.getData('text/uri-list') || '').split('\n').map((line) => line.trim()).find((line) => /^https?:\/\//.test(line));
+    return link ?? null;
+}

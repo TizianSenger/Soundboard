@@ -513,6 +513,8 @@
     justify-self: start;
     display: grid;
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    /* Never wider than the panel, whatever the buttons inside would like. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     min-height: 0;
     margin: 18px 18px 22px 0;
@@ -775,6 +777,12 @@
     font-size: 12px;
     color: var(--muted);
     transition: background-color 0.2s, color 0.2s;
+}
+
+.dropzone .row .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 10px;
 }
 
 .library.is-drop-target .dropzone {

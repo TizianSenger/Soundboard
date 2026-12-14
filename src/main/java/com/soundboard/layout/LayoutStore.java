@@ -89,12 +89,14 @@ public class LayoutStore {
 
     // ---- first start ----
 
-    /** A first page with sounds of the library (favorites and effects first), and an empty second page. */
+    /** A first page with sounds of the library - the featured ones first - and an empty second page. */
     static Layout firstStart(List<LibrarySound> library) {
         Layout fresh = new Layout();
         Board main = board("Main", "🔥");
         int slot = 0;
-        for (LibrarySound sound : library) {
+        List<LibrarySound> ordered = new ArrayList<>(library);
+        ordered.sort(java.util.Comparator.comparing((LibrarySound sound) -> !sound.featured));
+        for (LibrarySound sound : ordered) {
             if (slot >= STARTER_KEYS) break;
             Key key = new Key();
             key.slot = slot++;

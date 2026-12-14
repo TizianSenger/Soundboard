@@ -30,7 +30,6 @@ src/main/java/com/soundboard/
   layout/LayoutStore.java      Seiten + Einstellungen
   library/LibraryService.java  Sound-Bibliothek
   images/ImageStore.java       Bilder
-  audio/                       synthetisierte Effekte + Generator
   web/                         REST-Controller, Token, CORS, Fehler
 
 desktop/
