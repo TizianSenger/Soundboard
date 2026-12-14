@@ -15,7 +15,7 @@ Jede Stufe hat eine **Coverage-Schwelle**, unter der sie fehlschlägt:
 | JS-Units | `node:test` (in Node eingebaut) | `desktop/src/*` (Hauptprozess) und `renderer/js/core/*` | 90 % Zeilen/Funktionen, 80 % Zweige | Konsole |
 | UI-Test | Electron + Chrome DevTools Protocol | die echte App, durchgeklickt | 80 % der Zeilen in `renderer/js` | `target/ui-test/report.txt`, `coverage.json`, Screenshots |
 
-Stand beim Erstellen: Java 97 %, JS-Units 100 %, UI-Test 96 % (22 Schritte).
+Stand: Java 97 %, JS-Units 100 %, UI-Test 97 % (24 Schritte).
 
 ## Java
 

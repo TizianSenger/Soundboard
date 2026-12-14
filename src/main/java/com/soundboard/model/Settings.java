@@ -17,4 +17,6 @@ public class Settings {
     public boolean showLabels = true;
     /** The particle burst when a key is pressed. */
     public boolean particles = true;
+    /** Whether the library panel on the right is shown. */
+    public boolean libraryOpen = true;
 }

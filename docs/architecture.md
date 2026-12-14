@@ -60,6 +60,13 @@ umbenannt); eine unlesbare Datei wird als `.broken-<Zeit>` beiseitegelegt statt 
 
 ## Die Oberfläche im Detail
 
+- **Mini-Modus**: `app.setMiniMode()` setzt `body.is-mini` (`styles/mini.css` blendet alles außer dem Deck aus) und
+  bittet den Hauptprozess per IPC (`window:set-mini`), das Fenster klein und immer im Vordergrund zu machen; die alte
+  Größe wird gemerkt. Das Gehäuse ist dann die Ziehfläche (`-webkit-app-region: drag`), die Tasten bleiben klickbar.
+  Wichtig: Eine Drag-Region schluckt unter Windows jeden Klick – auch unsichtbar. Der UI-Test prüft deshalb, dass im
+  normalen Modus nur die Titelleiste eine ist.
+- **Backend-Lebenszeichen**: Das Fenster übergibt seine Prozess-ID (`SOUNDBOARD_PARENT_PID`); `ParentWatch.java`
+  beendet das Backend, wenn das Fenster weg ist – auch nach einem Absturz oder Task-Manager.
 - **Sprache**: `core/i18n.js` wählt die Texte aus `core/strings.js`. Die Sprache ist eine Einstellung im Layout
   (`settings.language`); ein Wechsel speichert und lädt die Seite neu, weil alle Views einmalig in einer Sprache
   gebaut werden.

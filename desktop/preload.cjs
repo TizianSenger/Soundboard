@@ -24,6 +24,8 @@ contextBridge.exposeInMainWorld('soundboard', {
         minimize: () => ipcRenderer.send('window:minimize'),
         toggleMaximize: () => ipcRenderer.send('window:toggle-maximize'),
         close: () => ipcRenderer.send('window:close'),
+        /** Mini mode: { on, width, height } - resolves to whether the window is now always on top. */
+        setMini: (options) => ipcRenderer.invoke('window:set-mini', options),
         onMaximized: (callback) => listen('window:maximized', callback)
     }
 });

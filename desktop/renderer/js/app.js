@@ -13,6 +13,7 @@
 //   playing      voice ids that are playing ("<page>:<slot>", "preview:<sound>")
 //   loading      voice ids whose sound is being loaded
 //   clipboard    a copied key
+//   miniMode     only the deck, always on top - for playing, nothing else
 
 import { createStore } from './core/store.js';
 import * as ops from './core/layout-ops.js';
@@ -56,7 +57,8 @@ export class App {
             category: ALL,
             playing: [],
             loading: [],
-            clipboard: null
+            clipboard: null,
+            miniMode: false
         });
         this.saveSoon = debounce(() => this.save(), SAVE_DELAY_MS);
         this.lastHotkeys = '';
@@ -125,6 +127,7 @@ export class App {
         root.style.setProperty('--accent', settings.accent);
         root.style.setProperty('--accent-rgb', hexToRgb(settings.accent).join(', '));
         document.body.classList.toggle('no-labels', !settings.showLabels);
+        document.getElementById('shell')?.classList.toggle('library-closed', !settings.libraryOpen);
         if (this.particles) this.particles.enabled = settings.particles;
         const problems = await this.engine.configure(settings);
         problems.forEach((problem) => toast(problem, { type: 'error' }));
@@ -436,6 +439,32 @@ export class App {
 
     updateSettings(patch) {
         this.changeLayout((layout) => ops.updateSettings(layout, patch));
+    }
+
+    /** Shows or hides the library panel (remembered). */
+    toggleLibrary() {
+        this.updateSettings({ libraryOpen: !this.state.layout.settings.libraryOpen });
+    }
+
+    /**
+     * Mini mode: the window becomes just the deck - no frame, always on top, keys only (no editing, no settings). The
+     * window starts at a size that fits the page with keys of {@code keySize} pixels.
+     */
+    async setMiniMode(on, keySize = 84) {
+        const board = this.board();
+        const gap = keySize * 0.16;
+        const width = board.cols * keySize + (board.cols - 1) * gap + keySize * 0.9;
+        const height = board.rows * keySize + (board.rows - 1) * gap + keySize * 1.25;
+        this.store.set({ miniMode: on, editMode: false, selectedSlot: null });
+        document.body.classList.toggle('is-mini', on);
+        await this.bridge.window.setMini({ on, width, height });
+    }
+
+    /** In mini mode: the page before or after the shown one (wrapping around). */
+    stepBoard(step) {
+        const { boards } = this.state.layout;
+        const index = boards.findIndex((board) => board.id === this.state.boardId);
+        this.selectBoard(boards[(index + step + boards.length) % boards.length].id);
     }
 
     /** Saves the language and reloads the page in it (every view is built in one language). */

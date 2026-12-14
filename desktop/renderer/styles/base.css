@@ -192,17 +192,22 @@ button {
 .shell {
     display: grid;
     grid-template-columns: var(--rail) minmax(0, 1fr) var(--library);
+    transition: opacity 0.8s var(--ease-out), grid-template-columns 0.55s var(--ease-out);
     grid-template-rows: var(--titlebar) minmax(0, 1fr);
     grid-template-areas:
         'titlebar titlebar titlebar'
         'rail stage library';
     height: 100vh;
     opacity: 0;
-    transition: opacity 0.8s var(--ease-out);
 }
 
 .shell.is-ready {
     opacity: 1;
+}
+
+/* The library slides out to the right; the deck takes its place. */
+.shell.library-closed {
+    grid-template-columns: var(--rail) minmax(0, 1fr) 0px;
 }
 
 /* The panels fly in one after another once the app is ready. */

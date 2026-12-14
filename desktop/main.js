@@ -85,8 +85,8 @@ function createWindow() {
     mainWindow = new BrowserWindow({
         width: 1440,
         height: 900,
-        minWidth: 1100,
-        minHeight: 680,
+        minWidth: NORMAL_MIN_SIZE[0],
+        minHeight: NORMAL_MIN_SIZE[1],
         show: false,
         frame: false,
         backgroundColor: '#07080c',
@@ -138,6 +138,38 @@ function registerIpc() {
         else mainWindow.maximize();
     });
     ipcMain.on('window:close', () => mainWindow?.close());
+    ipcMain.handle('window:set-mini', (_event, options) => setMiniMode(options));
+}
+
+// ---------- mini mode: only the deck, always on top ----------
+
+const NORMAL_MIN_SIZE = [1100, 680];
+let normalBounds = null;
+let wasMaximized = false;
+
+/**
+ * Mini mode on: the window shrinks to {@code width} x {@code height} (the deck), stays on top of other windows (also
+ * over games in borderless mode) and can be made smaller. Off: back to where and how big it was.
+ */
+function setMiniMode({ on, width = 520, height = 340 }) {
+    if (!mainWindow) return false;
+    if (on) {
+        if (!normalBounds) {
+            wasMaximized = mainWindow.isMaximized();
+            if (wasMaximized) mainWindow.unmaximize();
+            normalBounds = mainWindow.getBounds();
+        }
+        mainWindow.setMinimumSize(240, 180);
+        mainWindow.setAlwaysOnTop(true, 'floating');
+        mainWindow.setContentSize(Math.round(width), Math.round(height), true);
+    } else {
+        mainWindow.setAlwaysOnTop(false);
+        mainWindow.setMinimumSize(...NORMAL_MIN_SIZE);
+        if (normalBounds) mainWindow.setBounds(normalBounds, true);
+        if (wasMaximized) mainWindow.maximize();
+        normalBounds = null;
+    }
+    return mainWindow.isAlwaysOnTop();
 }
 
 /** Device names (for the output device lists) need the "media" permission; nothing else is allowed. */

@@ -39,6 +39,13 @@ danach startet die App in wenigen Sekunden.
 - **Audio-Routing** – Ausgabegerät wählbar (z. B. ein virtuelles Kabel für Discord/Teams/OBS) plus „Mithören“ auf einem
   zweiten Gerät.
 - **Seiten** – anlegen, umbenennen, Symbol, Raster, duplizieren, verschieben, löschen.
+- **Mini-Modus** – Button neben „Edit“: das Fenster wird zum rahmenlosen Deck, immer im Vordergrund (auch über Spielen
+  im randlosen Fenstermodus), nur zum Abspielen – kein Bearbeiten, keine Einstellungen. Am Gehäuse verschieben, an den
+  Kanten in der Größe ändern (die Tasten skalieren mit); oben erscheint beim Drüberfahren eine kleine Leiste mit
+  Seitenwechsel und dem Weg zurück (oder Esc).
+
+  ![Mini-Modus](docs/images/mini.png)
+- **Bibliothek ein-/ausklappbar** – über den Button in der Toolbar oder den Pfeil im Bibliotheks-Kopf; wird gemerkt.
 - **Sprache** – English / Deutsch, umschaltbar in der Titelleiste (EN | DE) und in den Einstellungen; Standard Englisch.
 - **Look** – Space-HUD: Sternenfeld mit Parallax und Sternschnuppen, Warp beim Start, Nebel, Planet; Amber-/Gold-Akzente
   (Akzentfarbe wählbar), abgeschrägte Ecken, Partikel-Bursts.

@@ -406,6 +406,56 @@ export const steps = [
         }
     },
     {
+        name: 'the library is hidden and shown again, and that is kept',
+        async run(context) {
+            const { page } = context;
+            await page.click('[data-testid="library-toggle"]');
+            await page.waitFor('.shell.library-closed');
+            check((await savedLayout(context)).settings.libraryOpen === false, 'closed is saved');
+            await page.click('[data-testid="library-toggle"]');
+            await page.waitGone('.shell.library-closed');
+            await page.click('[data-testid="library-close"]');
+            await page.waitFor('.shell.library-closed');
+            await page.click('[data-testid="library-toggle"]');
+            await page.waitGone('.shell.library-closed');
+        }
+    },
+    {
+        name: 'mini mode: only the keys, always on top, no editing; back with the button and Escape',
+        async run(context) {
+            const { page, alwaysOnTop, windowSize } = context;
+            await page.click('[data-testid="mini-enter"]');
+            await page.waitFor('body.is-mini');
+            await page.sleep(900);
+            await page.screenshot(path.join(context.outDir, 'mini.png'));
+            await page.waitFor(async () => alwaysOnTop(), { message: 'the window is always on top' });
+            check(windowSize()[0] < 900, `the window is small (${windowSize()})`);
+            check(!(await page.evaluate(() => Boolean(document.querySelector('.toolbar').offsetParent))), 'no toolbar in mini mode');
+            check(await page.evaluate(() => getComputedStyle(document.querySelector('.key')).webkitAppRegion) === 'no-drag', 'keys stay clickable');
+            await page.click(key(1));
+            await page.waitFor(`${key(1)}.is-playing`, { message: 'a key plays in mini mode' });
+            await page.click('[data-testid="stop-all"]').catch(() => {});
+            await page.rightClick(key(1));
+            check(!(await page.exists('[data-testid="menu"]')), 'no context menu in mini mode');
+            await page.click(key(14));
+            check(!(await page.exists('.inspector.is-open')), 'no editor in mini mode');
+            await page.evaluate(() => document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })));
+            const first = await page.text('[data-testid="mini-page"]');
+            await page.click('[data-testid="mini-next"]');
+            await page.waitFor(async () => (await page.text('[data-testid="mini-page"]')) !== first, { message: 'the next page' });
+            await page.click('[data-testid="mini-prev"]');
+            await page.waitFor(async () => (await page.text('[data-testid="mini-page"]')) === first);
+            await page.click('[data-testid="mini-exit"]');
+            await page.waitGone('body.is-mini');
+            await page.waitFor(async () => !alwaysOnTop(), { message: 'not on top any more' });
+            check(windowSize()[0] >= 1100, 'the window has its size back');
+            await page.click('[data-testid="mini-enter"]');
+            await page.waitFor('body.is-mini');
+            await page.key('Escape');
+            await page.waitGone('body.is-mini', { message: 'Escape leaves mini mode' });
+        }
+    },
+    {
         name: 'the last page can not be deleted; empty keys open the editor',
         async run({ page }) {
             await page.rightClick('.page-btn.is-active');

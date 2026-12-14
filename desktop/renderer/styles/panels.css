@@ -335,6 +335,16 @@
     color: var(--accent-2);
 }
 
+.toolbar__tools {
+    display: flex;
+    gap: 2px;
+    margin-left: -6px;
+}
+
+.toolbar__tools .icon-btn.is-active {
+    color: var(--accent-2);
+}
+
 .edit-toggle.is-active {
     color: #140a02;
     background: linear-gradient(100deg, var(--accent-2), var(--accent));
@@ -498,13 +508,21 @@
 
 .library {
     grid-area: library;
+    /* A fixed width: when its column closes, the panel slides out to the right instead of squeezing. */
+    width: calc(var(--library) - 18px);
+    justify-self: start;
     display: grid;
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     gap: 12px;
     min-height: 0;
     margin: 18px 18px 22px 0;
     padding: 20px 16px 16px;
-    transition: filter 0.25s;
+    transition: opacity 0.35s, filter 0.25s;
+}
+
+.library-closed .library {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .library.is-drop-target {
@@ -524,6 +542,11 @@
     font-weight: 400;
     letter-spacing: 0.22em;
     text-transform: uppercase;
+}
+
+.library__head .library__count {
+    margin-left: auto;
+    margin-right: 4px;
 }
 
 .library__count {

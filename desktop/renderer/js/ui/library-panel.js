@@ -27,7 +27,8 @@ export function createLibraryPanel(root, app) {
 
     root.setAttribute('aria-label', t('library.title'));
     root.append(
-        h('div', { class: 'library__head' }, h('h2', { class: 'library__title' }, t('library.title')), count),
+        h('div', { class: 'library__head' }, h('h2', { class: 'library__title' }, t('library.title')), count,
+            h('button', { class: 'icon-btn', title: t('toolbar.hideLibrary'), dataset: { testid: 'library-close' }, onclick: () => app.toggleLibrary() }, icon('right'))),
         h('label', { class: 'search' }, icon('search'), search),
         chips,
         list,

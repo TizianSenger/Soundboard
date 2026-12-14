@@ -132,6 +132,31 @@ export function openGridDialog(app, board) {
     }, { label: t('grid.title') });
 }
 
+// ---------- mini mode bar ----------
+
+/**
+ * The small bar of mini mode: shows when the mouse is over the window - a grip to move it, the page with arrows to
+ * switch, and the way back. Escape leads back too.
+ */
+export function createMiniBar(root, app) {
+    const name = h('span', { class: 'mini-bar__name', dataset: { testid: 'mini-page' } });
+    root.append(
+        h('span', { class: 'mini-bar__grip', title: t('mini.drag') }, icon('grip')),
+        h('button', { class: 'icon-btn', title: t('mini.prev'), dataset: { testid: 'mini-prev' }, onclick: () => app.stepBoard(-1) }, icon('left')),
+        name,
+        h('button', { class: 'icon-btn', title: t('mini.next'), dataset: { testid: 'mini-next' }, onclick: () => app.stepBoard(1) }, icon('right')),
+        h('button', { class: 'icon-btn', title: t('mini.exit'), dataset: { testid: 'mini-exit' }, onclick: () => app.setMiniMode(false) }, icon('expand')));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && app.state.miniMode) app.setMiniMode(false);
+    });
+    const render = () => {
+        const board = app.board();
+        name.textContent = `${board.icon} ${board.name}`;
+    };
+    app.store.subscribe((_state, changed) => (changed.has('layout') || changed.has('boardId')) && render());
+    render();
+}
+
 // ---------- toolbar ----------
 
 export function createToolbar(root, app) {
@@ -148,12 +173,16 @@ export function createToolbar(root, app) {
         onInput: (value) => app.updateSettings({ masterVolume: value })
     });
     const edit = h('button', { class: 'btn edit-toggle', dataset: { testid: 'edit-toggle' }, onclick: () => app.setEditMode(!app.state.editMode) });
+    const library = h('button', { class: 'icon-btn', dataset: { testid: 'library-toggle' }, onclick: () => app.toggleLibrary() }, icon('library'));
     root.append(
         h('div', { class: 'toolbar__title' }, title, meta),
         canvas,
         h('div', { class: 'volume' }, volumeIcon, volume, volumeValue),
         h('button', { class: 'btn btn--danger', title: t('toolbar.stopAllTitle'), dataset: { testid: 'stop-all' }, onclick: () => app.stopAll() }, icon('stopAll'), t('toolbar.stopAll')),
-        edit);
+        edit,
+        h('div', { class: 'toolbar__tools' },
+            h('button', { class: 'icon-btn', title: t('toolbar.mini'), dataset: { testid: 'mini-enter' }, onclick: () => app.setMiniMode(true) }, icon('mini')),
+            library));
 
     function render() {
         const board = app.board();
@@ -163,6 +192,9 @@ export function createToolbar(root, app) {
         if (document.activeElement !== volume) volume.setValue(masterVolume);
         volumeValue.textContent = formatPercent(masterVolume);
         replaceChildren(volumeIcon, icon(masterVolume === 0 ? 'mute' : 'volume'));
+        const libraryOpen = app.state.layout.settings.libraryOpen;
+        library.title = libraryOpen ? t('toolbar.hideLibrary') : t('toolbar.showLibrary');
+        library.classList.toggle('is-active', libraryOpen);
         edit.classList.toggle('is-active', app.state.editMode);
         replaceChildren(edit, icon(app.state.editMode ? 'check' : 'edit'), app.state.editMode ? t('toolbar.done') : t('toolbar.edit'));
     }

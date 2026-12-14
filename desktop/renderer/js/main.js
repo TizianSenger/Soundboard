@@ -10,7 +10,7 @@ import { createSoundCache } from './core/sound-cache.js';
 import { createDeck } from './ui/deck.js';
 import { createInspector } from './ui/inspector.js';
 import { createLibraryPanel } from './ui/library-panel.js';
-import { createRail, createTitlebar, createToolbar } from './ui/chrome.js';
+import { createMiniBar, createRail, createTitlebar, createToolbar } from './ui/chrome.js';
 import { Particles, Visualizer } from './ui/effects.js';
 import { Starfield } from './ui/starfield.js';
 import { setLanguage, t } from './core/i18n.js';
@@ -65,6 +65,7 @@ async function start() {
     createDeck($('deck-area'), app);
     createInspector($('inspector'), app);
     createLibraryPanel($('library'), app);
+    createMiniBar($('mini-bar'), app);
     app.particles = new Particles($('fx'));
     const visualizer = new Visualizer(canvas, engine.analyser);
     app.store.subscribe((state) => {

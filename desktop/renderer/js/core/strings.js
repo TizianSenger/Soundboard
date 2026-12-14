@@ -20,6 +20,13 @@ export const STRINGS = {
         'toolbar.stopAllTitle': 'Stop every sound',
         'toolbar.edit': 'Edit',
         'toolbar.done': 'Done',
+        'toolbar.showLibrary': 'Show library',
+        'toolbar.hideLibrary': 'Hide library',
+        'toolbar.mini': 'Mini mode: only the keys, always on top',
+        'mini.exit': 'Back to the full window (Esc)',
+        'mini.prev': 'Previous page',
+        'mini.next': 'Next page',
+        'mini.drag': 'Drag to move',
 
         // pages (rail)
         'pages.label': 'Pages',
@@ -213,6 +220,13 @@ export const STRINGS = {
         'toolbar.stopAllTitle': 'Alle Sounds stoppen',
         'toolbar.edit': 'Bearbeiten',
         'toolbar.done': 'Fertig',
+        'toolbar.showLibrary': 'Bibliothek einblenden',
+        'toolbar.hideLibrary': 'Bibliothek ausblenden',
+        'toolbar.mini': 'Mini-Modus: nur die Tasten, immer im Vordergrund',
+        'mini.exit': 'Zurück zum großen Fenster (Esc)',
+        'mini.prev': 'Vorige Seite',
+        'mini.next': 'Nächste Seite',
+        'mini.drag': 'Ziehen zum Verschieben',
 
         'pages.label': 'Seiten',
         'pages.new': 'Neue Seite',

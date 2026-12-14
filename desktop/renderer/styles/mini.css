@@ -1,0 +1,100 @@
+/* mini.css - Mini mode (body.is-mini): the window is only the deck, always on top, frameless. Everything for editing is
+   hidden; the chassis moves the window (its keys stay clickable); a small bar shows on hover. */
+
+.mini-bar {
+    display: none;
+}
+
+body.is-mini .titlebar,
+body.is-mini .rail,
+body.is-mini .toolbar,
+body.is-mini .library,
+body.is-mini .inspector {
+    display: none;
+}
+
+body.is-mini .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'stage';
+}
+
+body.is-mini .stage {
+    grid-template-rows: minmax(0, 1fr);
+    padding: 6px;
+}
+
+body.is-mini .deck-area {
+    padding-bottom: 0;
+}
+
+body.is-mini .backdrop__planet {
+    display: none;
+}
+
+/* The chassis is the handle: drag it to move the window. Keys and the bar's buttons stay clickable. */
+body.is-mini .device {
+    -webkit-app-region: drag;
+}
+
+body.is-mini .key {
+    -webkit-app-region: no-drag;
+}
+
+body.is-mini .mini-bar {
+    position: fixed;
+    top: 6px;
+    left: 50%;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 4px;
+    clip-path: var(--chamfer-sm);
+    background: rgba(16, 14, 18, 0.94);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transform: translate(-50%, -140%);
+    opacity: 0;
+    transition: transform 0.35s var(--ease-out), opacity 0.25s;
+    -webkit-app-region: no-drag;
+}
+
+body.is-mini:hover .mini-bar {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+body.is-mini .mini-bar .icon-btn {
+    width: 28px;
+    height: 28px;
+}
+
+body.is-mini .mini-bar svg {
+    width: 15px;
+    height: 15px;
+}
+
+.mini-bar__grip {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 28px;
+    color: var(--muted);
+    cursor: move;
+}
+
+body.is-mini .mini-bar__grip {
+    -webkit-app-region: drag;
+}
+
+.mini-bar__name {
+    max-width: 180px;
+    padding: 0 6px;
+    overflow: hidden;
+    font-family: var(--font-hud);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

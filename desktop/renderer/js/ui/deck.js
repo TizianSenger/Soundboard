@@ -13,7 +13,7 @@ import { t } from '../core/i18n.js';
 export const DRAG_SOUND = 'application/x-soundboard-sound';
 export const DRAG_SLOT = 'application/x-soundboard-slot';
 
-const MIN_KEY = 64;
+const MIN_KEY = 40;
 const MAX_KEY = 156;
 
 /**
@@ -87,7 +87,7 @@ export function createDeck(root, app) {
         for (let slot = 0; slot < board.rows * board.cols; slot++) {
             const key = keyAt(board, slot);
             const element = renderKey(key, { slot, index: slot, imageUrl: app.api.imageUrl, missing: Boolean(key?.soundId && !known.has(key.soundId)) });
-            element.draggable = Boolean(editMode && key);
+            element.draggable = Boolean(editMode && key && !app.state.miniMode);
             if (slot === selectedSlot) element.classList.add('is-selected');
             keys.push(element);
         }
@@ -135,6 +135,8 @@ export function createDeck(root, app) {
         if (slot === null) return;
         const board = app.board();
         const key = keyAt(board, slot);
+        // Mini mode is for playing only: an empty key does nothing there.
+        if (app.state.miniMode && !key?.soundId) return;
         if (app.state.editMode || !key) {
             app.selectKey(slot);
             return;
@@ -165,6 +167,7 @@ export function createDeck(root, app) {
         const slot = slotOf(event.target);
         if (slot === null) return;
         event.preventDefault();
+        if (app.state.miniMode) return;
         const key = keyAt(app.board(), slot);
         showMenu([
             { id: 'edit', label: t('menu.edit'), icon: 'edit', action: () => app.selectKey(slot) },
@@ -214,7 +217,7 @@ export function createDeck(root, app) {
     // ---------- updates ----------
 
     app.store.subscribe((_state, changed) => {
-        if (['layout', 'boardId', 'editMode', 'selectedSlot', 'library'].some((key) => changed.has(key))) render();
+        if (['layout', 'boardId', 'editMode', 'selectedSlot', 'library', 'miniMode'].some((key) => changed.has(key))) render();
         else if (changed.has('playing') || changed.has('loading')) markPlaying();
     });
     // Next frame: resizing the keys inside the observer's callback would make it report again in the same frame.

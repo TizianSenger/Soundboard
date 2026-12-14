@@ -70,7 +70,12 @@ export async function runUiTest({ window, connection, hotkeys, startUrl, rendere
     // each reload (collectCoverage) and at the end, and combined.
     const snapshots = [];
     const collectCoverage = async () => snapshots.push(...(await cdp('Profiler.takePreciseCoverage')).result);
-    const context = { page, api, hotkeys, outDir, collectCoverage, send: (channel, value) => webContents.send(channel, value) };
+    const context = {
+        page, api, hotkeys, outDir, collectCoverage,
+        send: (channel, value) => webContents.send(channel, value),
+        alwaysOnTop: () => window.isAlwaysOnTop(),
+        windowSize: () => window.getContentSize()
+    };
 
     // SOUNDBOARD_UI_UNTIL=9: only the first nine steps (while working on one). The coverage minimum then does not apply.
     const until = Number(process.env.SOUNDBOARD_UI_UNTIL) || allSteps.length;
