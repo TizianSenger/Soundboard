@@ -1,0 +1,17 @@
+{
+  "name": "soundboard-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron window of the Soundboard: starts the Spring Boot backend and shows the deck.",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-include=renderer/js/core/**/*.js --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=80 test/*.test.js",
+    "test:ui": "electron . --ui-test"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "rcedit": "5.0.2"
+  }
+}

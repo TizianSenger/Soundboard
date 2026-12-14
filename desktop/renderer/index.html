@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- Only our own files; the backend on 127.0.0.1 for data, sounds and pictures. No inline scripts. -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://127.0.0.1:*; media-src 'self' blob: http://127.0.0.1:*; connect-src 'self' http://127.0.0.1:*; font-src 'self'">
+    <title>Soundboard</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/deck.css">
+    <link rel="stylesheet" href="styles/panels.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <!-- Deep space: nebula, a planet, the starfield (js/ui/starfield.js) and film grain. -->
+    <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__nebula"></div>
+        <canvas class="backdrop__stars" id="stars"></canvas>
+        <div class="backdrop__planet"></div>
+        <div class="backdrop__grain"></div>
+    </div>
+
+    <!-- Shown until the backend answers (js/main.js). -->
+    <div class="boot" id="boot">
+        <div class="boot__logo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="boot__title">SOUNDBOARD</div>
+        <div class="boot__status" id="boot-status">Starting backend …</div>
+    </div>
+
+    <div class="shell" id="shell">
+        <header class="titlebar" id="titlebar"></header>
+        <nav class="rail" id="rail"></nav>
+        <main class="stage" id="stage">
+            <section class="toolbar glass" id="toolbar"></section>
+            <section class="deck-area" id="deck-area"></section>
+            <section class="inspector glass" id="inspector"></section>
+        </main>
+        <aside class="library glass" id="library"></aside>
+    </div>
+
+    <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Pictures, icons and other binaries: never touched - no line endings converted, no diff as text.
+# (Also against a machine-wide setting like "* text eol=crlf", which breaks every picture.)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.jar binary
+*.exe binary
+*.zip binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.bmp binary
+# Batch files need CRLF line endings, or cmd.exe misreads labels and blocks.
+*.bat text eol=crlf
+*.cmd text eol=crlf

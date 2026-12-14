@@ -1,0 +1,19 @@
+# Build output (Maven, the UI test's report)
+target/
+
+# Electron and rcedit, installed by start.bat / release.bat
+desktop/node_modules/
+
+# Output of release.bat
+deployment/build/
+deployment/dist/
+
+# What the soundboard keeps when started from the repository: your pages, pictures, own sounds, logs.
+# (Installed, it keeps them in %APPDATA%\Soundboard.)
+data/
+
+# Leftovers
+*.json.tmp
+*.json.broken-*
+.idea/
+.vscode/
