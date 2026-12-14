@@ -672,6 +672,8 @@ svg {
     opacity: 0;
     transform: scale(1.4);
     pointer-events: none;
+    /* Windows takes a drag region for "move the window" even when it is invisible: it would swallow every click. */
+    -webkit-app-region: no-drag;
 }
 
 .boot__logo {

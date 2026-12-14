@@ -36,8 +36,8 @@ test('backend command and environment', () => {
     const repo = backendCommand({ isPackaged: false, root: 'ROOT' });
     assert.match(repo.command, /^mvn .*spring-boot:run/);
     assert.equal(repo.shell, true);
-    const env = backendEnvironment({ PATH: 'p' }, { port: 8091, token: 't', dataDir: 'd', libraryDir: 'l' });
-    assert.deepEqual(env, { PATH: 'p', SOUNDBOARD_PORT: '8091', SOUNDBOARD_TOKEN: 't', SOUNDBOARD_DATA: 'd', SOUNDBOARD_LIBRARY: 'l' });
+    const env = backendEnvironment({ PATH: 'p' }, { port: 8091, token: 't', dataDir: 'd', libraryDir: 'l', parentPid: 42 });
+    assert.deepEqual(env, { PATH: 'p', SOUNDBOARD_PARENT_PID: '42', SOUNDBOARD_PORT: '8091', SOUNDBOARD_TOKEN: 't', SOUNDBOARD_DATA: 'd', SOUNDBOARD_LIBRARY: 'l' });
 });
 
 test('free ports', async () => {

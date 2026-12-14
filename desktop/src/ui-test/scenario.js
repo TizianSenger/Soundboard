@@ -30,6 +30,13 @@ export const steps = [
             check(await page.count('.sound') >= 30, 'the shipped library is listed');
             await page.sleep(900); // the entrance animations
             await page.screenshot(path.join(outDir, 'start.png'));
+            // Real mouse clicks go through Windows' hit test: only the title bar may be a drag region, or the app gets
+            // no clicks at all (synthetic test clicks would not notice). The boot screen must be gone.
+            await page.waitGone('#boot', { message: 'the boot screen is still there' });
+            const dragRegions = await page.evaluate(() => [...document.querySelectorAll('body *')]
+                .filter((element) => getComputedStyle(element).webkitAppRegion === 'drag' && !element.closest('#titlebar'))
+                .map((element) => element.id || element.className));
+            check(dragRegions.length === 0, `only the title bar may be a drag region, not: ${dragRegions.join(', ')}`);
         }
     },
     {

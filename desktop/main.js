@@ -38,6 +38,8 @@ const { log, file: logFile } = createLog(paths.logDir);
 
 // Sounds start from global hotkeys, without a click in the window: no "user gesture" needed for audio.
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// The UI test must not slow down when another window covers it (Windows would pause its animations).
+if (uiTest) app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 // Before "ready": the page's scheme must count as secure and standard (fetch, ES modules, a real origin).
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
@@ -63,7 +65,7 @@ async function startBackend() {
         killTree: killTreeWith(execFileSync),
         log,
         command: backendCommand({ isPackaged: app.isPackaged, resourcesPath: process.resourcesPath, root: paths.root, dataDir: paths.dataDir }),
-        env: backendEnvironment(process.env, { port, token, dataDir: paths.dataDir, libraryDir: paths.libraryDir }),
+        env: backendEnvironment(process.env, { port, token, dataDir: paths.dataDir, libraryDir: paths.libraryDir, parentPid: process.pid }),
         baseUrl,
         token
     });
@@ -94,7 +96,8 @@ function createWindow() {
             preload: path.join(appDir, 'preload.cjs'),
             contextIsolation: true,
             sandbox: true,
-            nodeIntegration: false
+            nodeIntegration: false,
+            backgroundThrottling: !uiTest
         }
     });
     mainWindow.once('ready-to-show', () => mainWindow.show());

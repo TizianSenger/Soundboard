@@ -47,10 +47,14 @@ export function backendCommand({ isPackaged, resourcesPath, root, dataDir }) {
     return { command: 'mvn -q spring-boot:run -Dmaven.test.skip=true', args: [], cwd: root, shell: true };
 }
 
-/** The environment the backend gets: where its data and the library are, its port and the window's token. */
-export function backendEnvironment(baseEnv, { port, token, dataDir, libraryDir }) {
+/**
+ * The environment the backend gets: where its data and the library are, its port, the window's token - and the window's
+ * process id, so the backend ends itself if the window is killed (ParentWatch.java).
+ */
+export function backendEnvironment(baseEnv, { port, token, dataDir, libraryDir, parentPid }) {
     return {
         ...baseEnv,
+        SOUNDBOARD_PARENT_PID: String(parentPid),
         SOUNDBOARD_PORT: String(port),
         SOUNDBOARD_TOKEN: token,
         SOUNDBOARD_DATA: dataDir,

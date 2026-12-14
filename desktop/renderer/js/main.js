@@ -27,6 +27,18 @@ function showStartError(error) {
         h('pre', {}, details.join('\n\n'))));
 }
 
+/**
+ * Fades the boot screen out and then removes it: it is a drag region (the window can be moved while it starts), and
+ * Windows would keep treating its area - the whole window - as "move the window", so no click would reach the app.
+ */
+function hideBootScreen() {
+    const boot = $('boot');
+    boot.classList.add('is-done');
+    const remove = () => boot.remove();
+    boot.addEventListener('transitionend', remove, { once: true });
+    setTimeout(remove, 1500);
+}
+
 async function start() {
     // Warp speed while the backend starts.
     const starfield = new Starfield($('stars'));
@@ -67,7 +79,7 @@ async function start() {
 
     await app.start();
     starfield.setWarp(false);
-    $('boot').classList.add('is-done');
+    hideBootScreen();
     $('shell').classList.add('is-ready');
     document.body.dataset.ready = 'true';
 }
