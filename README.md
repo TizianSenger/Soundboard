@@ -28,7 +28,8 @@ danach startet die App in wenigen Sekunden.
 - **Deck** – Tasten in einem Raster bis 12 × 12, pro Seite einstellbar. Glühen, Fortschrittsring und Mini-Equalizer
   während ein Sound läuft, Partikel beim Drücken, animierter Seitenwechsel.
 - **Spielmodi pro Taste** – Start/Stop, Neustart, Überlagern, Schleife, Halten.
-- **Editor** (Bearbeiten-Modus oder Rechtsklick) – Beschriftung, Emoji oder eigenes Bild, Farbe, Sound, Lautstärke,
+- **Editor** (Bearbeiten-Modus oder Rechtsklick) – Beschriftung, Emoji oder eigenes Bild, Farbe, Sound (Auswahl mit
+  Suchfeld: tippen, Pfeiltasten, Enter – oder aus der Bibliothek draufziehen), Lautstärke,
   Modus, Ausblenden, globaler Hotkey.
 - **Globale Hotkeys** – funktionieren auch, wenn ein Spiel oder OBS im Vordergrund ist; dazu ein Hotkey „Alles stoppen“.
 - **Bibliothek** – über 30 echte, frei lizenzierte Aufnahmen (Applaus, Buhrufe, Lacher, Sad Trombone, Ba Dum Tss,

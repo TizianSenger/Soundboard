@@ -51,6 +51,12 @@ test('assignSound takes the sound look for empty keys only', () => {
     b = ops.assignSound(board([key(0, { label: 'Mine', color: '#000000' })]), 0, sound);
     assert.equal(ops.keyAt(b, 0).label, 'Mine');
     assert.equal(ops.keyAt(b, 0).soundId, 's1');
+    const before = { id: 'old', name: 'Applause', icon: '👏', color: '#ffcf5c' };
+    b = ops.assignSound(board(), 0, before);
+    b = ops.assignSound(b, 0, sound, before);
+    assert.equal(ops.keyAt(b, 0).label, 'Bruh', 'a key named after its old sound takes the new look');
+    b = ops.assignSound(b, 0, before, { id: 'x', name: 'Something else' });
+    assert.equal(ops.keyAt(b, 0).label, 'Bruh', 'a custom label stays');
     b = ops.assignSound(board(), 0, { id: 's2', name: 'Plain', icon: '', color: '' });
     assert.equal(ops.keyAt(b, 0).icon, '🔊');
     assert.equal(ops.keyAt(b, 0).color, ops.DEFAULT_COLOR);

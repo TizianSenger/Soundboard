@@ -16,7 +16,7 @@ export class UiTestError extends Error {
  * A real mouse click by Windows itself (user32 SetCursorPos + mouse_event) at screen coordinates - unlike sendInputEvent,
  * it goes through Windows' hit test, so a drag region that swallows clicks is noticed. It moves the real mouse.
  */
-/** Returns "window=<process> hittest=<WM_NCHITTEST result>" for the point, then clicks. */
+/** Returns "pid=<id> window=<process> hittest=<WM_NCHITTEST result>" for the point, then clicks. */
 async function osClick(x, y) {
     const { execFile } = await import('node:child_process');
     const script = [
@@ -31,7 +31,7 @@ async function osClick(x, y) {
         `$p = New-Object W.M+POINT; $p.X = ${x}; $p.Y = ${y}`,
         '$h = [W.M]::WindowFromPoint($p); $top = [W.M]::GetAncestor($h, 2); $pid2 = 0; [W.M]::GetWindowThreadProcessId($top, [ref]$pid2) | Out-Null',
         `$hit = [W.M]::SendMessage($top, 0x84, [IntPtr]::Zero, [IntPtr](${y} * 65536 + ${x}))`,
-        '"window=" + (Get-Process -Id $pid2).ProcessName + " hittest=" + $hit',
+        '"pid=" + $pid2 + " window=" + (Get-Process -Id $pid2).ProcessName + " hittest=" + $hit',
         `[W.M]::SetCursorPos(${x}, ${y}) | Out-Null`,
         'Start-Sleep -Milliseconds 120',
         '[W.M]::mouse_event(2, 0, 0, 0, 0)',
@@ -40,6 +40,29 @@ async function osClick(x, y) {
     ].join('; ');
     return new Promise((resolve, reject) => execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { windowsHide: true },
         (error, stdout) => (error ? reject(error) : resolve(stdout.trim()))));
+}
+
+/** A real mouse drag by Windows from (x1, y1) to (x2, y2): press, move in small steps, let go. */
+async function osDrag(x1, y1, x2, y2) {
+    const { execFile } = await import('node:child_process');
+    const steps = 25;
+    // Each step: put the cursor there and send a mouse-move (MOUSEEVENTF_MOVE with 0,0), like a physical mouse.
+    const moves = Array.from({ length: steps }, (_, i) => {
+        const t = (i + 1) / steps;
+        return `[W.D]::SetCursorPos(${Math.round(x1 + (x2 - x1) * t)}, ${Math.round(y1 + (y2 - y1) * t)}) | Out-Null; [W.D]::mouse_event(1, 0, 0, 0, 0); Start-Sleep -Milliseconds 30`;
+    });
+    const script = [
+        "Add-Type -Namespace W -Name D -MemberDefinition '"
+            + '[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+            + '[DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);' + "'",
+        `[W.D]::SetCursorPos(${x1}, ${y1}) | Out-Null`, 'Start-Sleep -Milliseconds 150',
+        '[W.D]::mouse_event(2, 0, 0, 0, 0)', 'Start-Sleep -Milliseconds 150',
+        ...moves,
+        `[W.D]::SetCursorPos(${x2}, ${y2}) | Out-Null`, '[W.D]::mouse_event(1, 0, 0, 0, 0)',
+        'Start-Sleep -Milliseconds 250', '[W.D]::mouse_event(4, 0, 0, 0, 0)'
+    ].join('; ');
+    await new Promise((resolve, reject) => execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { windowsHide: true },
+        (error) => (error ? reject(error) : resolve())));
 }
 
 export function createPage(webContents, window = null) {
@@ -211,18 +234,50 @@ export function createPage(webContents, window = null) {
         await sleep(150);
     }
 
-    /** Clicks an element with the real Windows mouse (see osClick). */
-    async function realClick(selector) {
-        const { x, y } = await center(selector);
+    /**
+     * Runs {@code action} with the test window in front of every other window (another app - or a soundboard started
+     * by hand - must not catch the real mouse), then puts it back as it was.
+     */
+    async function inFront(action) {
+        // Already on top (mini mode): leave it alone - the action may change it (leaving mini mode).
+        const raise = !window.isAlwaysOnTop();
+        if (raise) window.setAlwaysOnTop(true, 'screen-saver');
+        window.moveTop();
         window.focus();
+        await sleep(150);
+        try {
+            return await action();
+        } finally {
+            if (raise) window.setAlwaysOnTop(false);
+        }
+    }
+
+    /** Screen pixels of a point in the page (content coordinates are DIPs, the cursor wants physical pixels). */
+    async function toScreen({ x, y }) {
         const bounds = window.getContentBounds();
         const { screen } = await import('electron');
-        // Content coordinates are DIPs; the cursor wants physical pixels.
         const point = screen.dipToScreenPoint({ x: bounds.x + x, y: bounds.y + y });
-        const where = await osClick(Math.round(point.x), Math.round(point.y));
-        // 1 = HTCLIENT: Windows gives the click to the page. 2 = HTCAPTION: a drag region swallows it.
-        if (!/window=(electron|Soundboard) hittest=1$/i.test(where)) throw new UiTestError(`a real click on ${selector} does not reach the page: ${where}`);
+        return { x: Math.round(point.x), y: Math.round(point.y) };
+    }
+
+    /** Clicks an element with the real Windows mouse (see osClick). */
+    async function realClick(selector) {
+        const point = await toScreen(await center(selector));
+        const where = await inFront(() => osClick(point.x, point.y));
+        // Our window (the main process owns it), and 1 = HTCLIENT: Windows gives the click to the page.
+        // 2 = HTCAPTION would be a drag region that swallows it.
+        if (!where.startsWith(`pid=${process.pid} `) || !where.endsWith('hittest=1')) {
+            throw new UiTestError(`a real click on ${selector} does not reach the page: ${where} (test window: pid ${process.pid})`);
+        }
         await sleep(250);
+    }
+
+    /** Drags one element onto another with the real Windows mouse - a real HTML drag and drop, as a user does it. */
+    async function realDrag(fromSelector, toSelector) {
+        const a = await toScreen(await center(fromSelector));
+        const b = await toScreen(await center(toSelector));
+        await inFront(() => osDrag(a.x, a.y, b.x, b.y));
+        await sleep(300);
     }
 
     async function screenshot(file) {
@@ -234,7 +289,7 @@ export function createPage(webContents, window = null) {
     return {
         evaluate, waitFor, waitGone, exists, count, text, value,
         click, rightClick, doubleClick, mouseDown: (s) => mouse('mouseDown', s), mouseUp: (s) => mouse('mouseUp', s),
-        key, typeInto, insertText: (t) => webContents.insertText(t), drag, dropFiles, setInputFiles, screenshot, sleep, realClick
+        key, typeInto, insertText: (t) => webContents.insertText(t), drag, dropFiles, setInputFiles, screenshot, sleep, realClick, realDrag
     };
 }
 

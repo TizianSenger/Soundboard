@@ -19,6 +19,8 @@ function setProp(element, name, value) {
         for (const [key, style] of Object.entries(value)) element.style.setProperty(key, String(style));
     } else if (name === 'dataset') Object.assign(element.dataset, value);
     else if (name.startsWith('on') && typeof value === 'function') element.addEventListener(name.slice(2), value);
+    // A boolean property (draggable, disabled, checked ...) as property: draggable="" would mean "not draggable".
+    else if (typeof value === 'boolean' && typeof element[name] === 'boolean') element[name] = value;
     else if (value === true) element.setAttribute(name, '');
     else if (name in element && name !== 'list' && name !== 'form') element[name] = value;
     else element.setAttribute(name, String(value));

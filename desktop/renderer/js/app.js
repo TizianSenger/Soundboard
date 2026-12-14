@@ -249,7 +249,8 @@ export class App {
     assignSound(slot, soundId) {
         const sound = this.soundById(soundId);
         if (!sound) return;
-        this.changeBoard((board) => ops.assignSound(board, slot, sound));
+        const previous = this.soundById(ops.keyAt(this.board(), slot)?.soundId);
+        this.changeBoard((board) => ops.assignSound(board, slot, sound, previous));
         this.sounds.preload([soundId]);
     }
 

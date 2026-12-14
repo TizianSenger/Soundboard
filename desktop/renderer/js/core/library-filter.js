@@ -49,3 +49,20 @@ export function groupByCategory(sounds) {
 export function replaceSound(sounds, id, changed) {
     return changed ? sounds.map((sound) => (sound.id === id ? changed : sound)) : sounds.filter((sound) => sound.id !== id);
 }
+
+/**
+ * The search results best first: names starting with the search, then names containing it, then sounds found only by
+ * category or tag. Ties keep their order.
+ */
+export function rankSounds(sounds, query) {
+    const words = normalize(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return sounds;
+    const score = (sound) => {
+        const name = normalize(sound.name);
+        if (name.startsWith(words[0])) return 0;
+        return words.every((word) => name.includes(word)) ? 1 : 2;
+    };
+    return sounds.map((sound, index) => ({ sound, index, score: score(sound) }))
+        .sort((a, b) => a.score - b.score || a.index - b.index)
+        .map((entry) => entry.sound);
+}

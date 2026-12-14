@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore } from '../renderer/js/core/store.js';
-import { ALL, FAVORITES, categoriesOf, filterSounds, groupByCategory, normalize, replaceSound } from '../renderer/js/core/library-filter.js';
+import { ALL, FAVORITES, categoriesOf, filterSounds, groupByCategory, normalize, rankSounds, replaceSound } from '../renderer/js/core/library-filter.js';
 import {
     STOP_ALL_ID, acceleratorFromEvent, collectHotkeys, displayParts, duplicates, needsModifier, parseKeyId
 } from '../renderer/js/core/hotkeys.js';
@@ -42,6 +42,16 @@ test('library search: words, accents, categories, favorites', () => {
     assert.equal(filterSounds(sounds).length, 3);
     assert.equal(filterSounds(sounds, { category: ALL, query: 'nothing' }).length, 0);
     assert.equal(normalize(undefined), '');
+});
+
+test('search results best first', () => {
+    const list = [
+        { name: 'Explosion', tags: ['boom'] },
+        { name: 'Taboo' },
+        { name: 'Booing' }
+    ];
+    assert.deepEqual(rankSounds(list, 'boo').map((s) => s.name), ['Booing', 'Taboo', 'Explosion']);
+    assert.equal(rankSounds(list, ' '), list);
 });
 
 test('library categories and groups', () => {

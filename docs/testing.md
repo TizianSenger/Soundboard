@@ -15,7 +15,7 @@ Jede Stufe hat eine **Coverage-Schwelle**, unter der sie fehlschlägt:
 | JS-Units | `node:test` (in Node eingebaut) | `desktop/src/*` (Hauptprozess) und `renderer/js/core/*` | 90 % Zeilen/Funktionen, 80 % Zweige | Konsole |
 | UI-Test | Electron + Chrome DevTools Protocol | die echte App, durchgeklickt | 80 % der Zeilen in `renderer/js` | `target/ui-test/report.txt`, `coverage.json`, Screenshots |
 
-Stand: Java 97 %, JS-Units 100 %, UI-Test 97 % (24 Schritte).
+Stand: Java 96 %, JS-Units 100 %, UI-Test 97 % (27 Schritte).
 
 ## Java
 
@@ -45,8 +45,8 @@ Ein fehlgeschlagener Schritt hinterlässt `target/ui-test/fail-<nr>.png`; die n�
 Beim Arbeiten an einem Schritt: `set SOUNDBOARD_UI_UNTIL=9` vor `test.bat ui` – dann laufen nur die ersten neun
 (ohne Coverage-Schwelle).
 
-**Echte Windows-Klicks:** An den wichtigsten Stellen (eine Taste im normalen und im Mini-Modus, der Zurück-Button im
-Mini-Modus) klickt der Test mit der echten Maus (`user32.dll`) und fragt Windows vorher per `WM_NCHITTEST`, ob der Punkt
+**Echte Windows-Maus:** An den wichtigsten Stellen (eine Taste im normalen und im Mini-Modus, der Zurück-Button im
+Mini-Modus, ein Drag aus der Bibliothek auf eine Taste) klickt und zieht der Test mit der echten Maus (`user32.dll`) und fragt Windows vorher per `WM_NCHITTEST`, ob der Punkt
 zur Seite gehört. Synthetische Klicks umgehen Windows – eine Ziehfläche (`-webkit-app-region: drag`), die alle Klicks
 schluckt, fällt nur so auf. Während des Tests bewegt sich deshalb kurz die Maus.
 

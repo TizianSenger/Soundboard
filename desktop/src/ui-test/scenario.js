@@ -63,6 +63,17 @@ export const steps = [
         }
     },
     {
+        name: 'a library sound is dragged with the real mouse onto an empty key',
+        async run({ page }) {
+            // A real drag and drop through Windows - synthetic drag events would not notice a row that is not draggable.
+            await page.realDrag('.sound[data-sound] .sound__name', key(12));
+            await page.waitFor(`${key(12)}:not(.key--empty)`, { message: 'the dragged sound lands on the key' });
+            await page.rightClick(key(12));
+            await page.click('[data-testid="menu-clear"]');
+            await page.waitFor(`${key(12)}.key--empty`);
+        }
+    },
+    {
         name: 'edit mode opens the key editor',
         async run({ page }) {
             await page.click('[data-testid="edit-toggle"]');
@@ -97,6 +108,34 @@ export const steps = [
             check(saved.mode === 'hold', 'mode saved');
             check(saved.volume === 0.5, 'volume saved');
             check(saved.fadeOut === true, 'fade-out saved');
+        }
+    },
+    {
+        name: 'the sound of a key is chosen with the search of the sound picker',
+        async run(context) {
+            const { page, api } = context;
+            await page.click('[data-testid="key-sound-pick"]');
+            await page.waitFor('[data-testid="sound-picker"]');
+            check(await page.evaluate(() => document.activeElement?.dataset.testid) === 'picker-search', 'the search has the focus');
+            page.insertText('nope-nothing');
+            await page.waitFor('.picker__empty');
+            await page.typeInto('[data-testid="picker-search"]', 'boo');
+            await page.waitFor(async () => (await page.count('[data-testid="picker-item"]')) >= 1, { message: 'search finds "boo"' });
+            await page.screenshot(path.join(context.outDir, 'picker.png'));
+            await page.click('[data-testid="picker-item"] [data-testid="picker-play"]');
+            await page.key('Down');
+            await page.key('Up');
+            await page.key('Enter');
+            await page.waitGone('[data-testid="sound-picker"]');
+            const saved = (await savedLayout(context)).boards[0].keys.find((k) => k.slot === 0);
+            const library = await api('api/library');
+            const picked = library.find((s) => s.id === saved.soundId)?.name ?? 'none';
+            check(picked.toLowerCase().includes('boo'), `the found sound is on the key, not ${picked}`);
+            await page.click('[data-testid="key-sound-pick"]');
+            await page.typeInto('[data-testid="picker-search"]', 'applause');
+            await page.click('[data-testid="picker-item"] .picker__name');
+            await page.waitGone('[data-testid="sound-picker"]');
+            await page.waitFor(async () => (await page.text('[data-testid="key-sound"]')) === 'Applause', { message: 'picked with the mouse' });
         }
     },
     {

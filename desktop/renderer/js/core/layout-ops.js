@@ -58,10 +58,14 @@ export function swapKeys(board, from, to) {
     return { ...board, keys };
 }
 
-/** A key for a library sound: its name, emoji and color, unless the key already has its own. */
-export function assignSound(board, slot, sound) {
+/**
+ * A key for a library sound: its name, emoji and color - unless the key has a look of its own. A key that still shows
+ * the name of its previous sound ({@code previous}) counts as not customized: it takes the new sound's look.
+ */
+export function assignSound(board, slot, sound, previous = null) {
     const existing = keyAt(board, slot);
-    const fresh = !existing || (!existing.label && !existing.icon && !existing.imageId);
+    const fresh = !existing || (!existing.label && !existing.icon && !existing.imageId)
+        || (previous !== null && existing.label === previous.name && !existing.imageId);
     return setKey(board, slot, {
         soundId: sound.id,
         ...(fresh ? { label: sound.name, icon: sound.icon || '🔊', color: sound.color || existing?.color || DEFAULT_COLOR } : {})

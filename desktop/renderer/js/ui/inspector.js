@@ -7,6 +7,7 @@ import { toast } from './overlays.js';
 import { renderKey } from './deck.js';
 import { hotkeyInput, openEmojiPicker, segmented, slider, swatches, toggleSwitch } from './widgets.js';
 import { keyAt, emptyKey } from '../core/layout-ops.js';
+import { openSoundPicker } from './sound-picker.js';
 import { formatPercent } from '../core/format.js';
 import { t } from '../core/i18n.js';
 
@@ -66,11 +67,18 @@ export function createInspector(root, app) {
         }));
         const volumeValue = h('span', { class: 'volume__value' }, formatPercent(key.volume));
         soundName = h('span', { class: 'sound-pick__name', dataset: { testid: 'key-sound' } });
+        // The sound field opens the picker with a search - or a sound is dragged here from the library.
+        const soundButton = h('button', { class: 'sound-pick', title: t('picker.open'), dataset: { testid: 'key-sound-pick' } },
+            icon('music'), soundName, icon('right'));
+        soundButton.addEventListener('click', () => openSoundPicker(soundButton, app, {
+            current: currentKey()?.soundId ?? null,
+            onPick: (soundId) => app.assignSound(app.state.selectedSlot, soundId)
+        }));
         imageButtons = h('div', { class: 'row' });
 
         replaceChildren(form,
             field(t('editor.caption'), h('div', { class: 'row' }, emojiButton, label)),
-            field(t('editor.sound'), h('div', { class: 'sound-pick' }, icon('music'), soundName,
+            field(t('editor.sound'), h('div', { class: 'row' }, soundButton,
                 h('button', { class: 'icon-btn', title: t('menu.clear'), onclick: () => app.clearKey(app.state.selectedSlot), dataset: { testid: 'key-clear' } }, icon('trash'))), 'span-2'),
             field(t('editor.color'), swatches({ value: key.color, onChange: (color) => update({ color }), testid: 'key-color' }), 'span-2'),
             field(t('editor.image'), imageButtons),
