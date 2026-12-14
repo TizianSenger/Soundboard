@@ -329,6 +329,437 @@
         "cat",
         "angry"
       ]
+    },
+    "Memes/6-7.mp3": {
+      "name": "6 7",
+      "icon": "🤲",
+      "color": "#ff7a1a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/67-aura-edition.mp3": {
+      "name": "67 Aura Edition",
+      "icon": "✨",
+      "color": "#ff9f43",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/67-on-a-merry-rizzmas.mp3": {
+      "name": "67 on a Merry Rizzmas",
+      "icon": "🎄",
+      "color": "#ffcf5c",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/ai-saxophone.mp3": {
+      "name": "AI Saxophone",
+      "icon": "🎷",
+      "color": "#2ee6a6",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/allahu-akbar.mp3": {
+      "name": "Allahu Akbar",
+      "icon": "📢",
+      "color": "#ff3d6e",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/amongus.mp3": {
+      "name": "Among Us",
+      "icon": "📮",
+      "color": "#ff5c8a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/anime-ahh.mp3": {
+      "name": "Anime Ahh",
+      "icon": "😳",
+      "color": "#e84a8a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/bomboclat-wallahi-song.mp3": {
+      "name": "Bomboclat Wallahi",
+      "icon": "🎵",
+      "color": "#c86bfa",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/brr-brr-patapim.mp3": {
+      "name": "Brr Brr Patapim",
+      "icon": "🌳",
+      "color": "#9b5de5",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/charlie-charlie-kirky.mp3": {
+      "name": "Charlie Charlie Kirky",
+      "icon": "🎤",
+      "color": "#ff6b4a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/chinese-music.mp3": {
+      "name": "Chinese Music",
+      "icon": "🎶",
+      "color": "#7bd389",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/closet-scream-2.mp3": {
+      "name": "Closet Scream",
+      "icon": "😱",
+      "color": "#f9f871",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/do-not-redeem-the-card.mp3": {
+      "name": "Do Not Redeem the Card",
+      "icon": "💳",
+      "color": "#ff7a1a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/fah.mp3": {
+      "name": "Fah",
+      "icon": "😮",
+      "color": "#ff9f43",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/gay.mp3": {
+      "name": "Gay",
+      "icon": "🌈",
+      "color": "#ffcf5c",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/gold-scar-meme.mp3": {
+      "name": "Gold Scar",
+      "icon": "🔫",
+      "color": "#2ee6a6",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/he-needs-some-milk.mp3": {
+      "name": "He Needs Some Milk",
+      "icon": "🥛",
+      "color": "#ff3d6e",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/hello-your-computer-has-virus.mp3": {
+      "name": "Your Computer Has Virus",
+      "icon": "💻",
+      "color": "#ff5c8a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/hog-rider-loud.mp3": {
+      "name": "Hog Rider",
+      "icon": "🐗",
+      "color": "#e84a8a",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/huh-cat-meme.mp3": {
+      "name": "Huh Cat",
+      "icon": "🐱",
+      "color": "#c86bfa",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/huss-huss-huss-green-giant.mp3": {
+      "name": "Huss Huss Green Giant",
+      "icon": "🟢",
+      "color": "#9b5de5",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/i-got-this-fahhhhhh.mp3": {
+      "name": "I Got This Fahhh",
+      "icon": "💪",
+      "color": "#ff6b4a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/im-a-furry-loud.mp3": {
+      "name": "I'm a Furry",
+      "icon": "🐾",
+      "color": "#7bd389",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/indian-under-the-water.mp3": {
+      "name": "Under the Water",
+      "icon": "🌊",
+      "color": "#f9f871",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/italian-brainrot-ringtone.mp3": {
+      "name": "Italian Brainrot",
+      "icon": "🇮🇹",
+      "color": "#ff7a1a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/john-pork-is-calling.mp3": {
+      "name": "John Pork Is Calling",
+      "icon": "🐷",
+      "color": "#ff9f43",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/kim-jung-goon.mp3": {
+      "name": "Kim Jung Goon",
+      "icon": "🎖️",
+      "color": "#ffcf5c",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/lebron-lebron-lebron-choir.mp3": {
+      "name": "LeBron Choir",
+      "icon": "🏀",
+      "color": "#2ee6a6",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/my-mommy-said-no-more-skibidi-toilet.mp3": {
+      "name": "No More Skibidi Toilet",
+      "icon": "🚽",
+      "color": "#ff3d6e",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/oh-my-god-bro-oh-hell-nah-man.mp3": {
+      "name": "Oh Hell Nah",
+      "icon": "🤬",
+      "color": "#ff5c8a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/peppa-pig-bass-boosted.mp3": {
+      "name": "Peppa Pig Bass Boosted",
+      "icon": "🐖",
+      "color": "#e84a8a",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/please-dont-say-goodbye.mp3": {
+      "name": "Please Don't Say Goodbye",
+      "icon": "🥺",
+      "color": "#c86bfa",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/quandale-dingle-farted.mp3": {
+      "name": "Quandale Dingle Farted",
+      "icon": "💨",
+      "color": "#9b5de5",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/rizz-sound-effect.mp3": {
+      "name": "Rizz",
+      "icon": "😏",
+      "color": "#ff6b4a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/sad-meow-song.mp3": {
+      "name": "Sad Meow",
+      "icon": "😿",
+      "color": "#7bd389",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/spongebob-sad.mp3": {
+      "name": "SpongeBob Sad",
+      "icon": "🧽",
+      "color": "#f9f871",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/stop-the-cap.mp3": {
+      "name": "Stop the Cap",
+      "icon": "🧢",
+      "color": "#ff7a1a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/subway-surfers-phonk.mp3": {
+      "name": "Subway Surfers Phonk",
+      "icon": "🛹",
+      "color": "#ff9f43",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/tung-tung-tung-sahur-full.mp3": {
+      "name": "Tung Tung Tung Sahur",
+      "icon": "🪵",
+      "color": "#ffcf5c",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/udin-din-din-dun.mp3": {
+      "name": "Udin Din Din Dun",
+      "icon": "🥁",
+      "color": "#2ee6a6",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/uhhhuhuhuh.mp3": {
+      "name": "Uhhhuhuhuh",
+      "icon": "🤪",
+      "color": "#ff3d6e",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/uwu.mp3": {
+      "name": "UwU",
+      "icon": "🥰",
+      "color": "#ff5c8a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/very-loud-fahhh.mp3": {
+      "name": "Fahhh (Loud)",
+      "icon": "📣",
+      "color": "#e84a8a",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/very-loud-metal-pipe-drop.mp3": {
+      "name": "Metal Pipe",
+      "icon": "🔩",
+      "color": "#c86bfa",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/vine-boom-minigun.mp3": {
+      "name": "Vine Boom Minigun",
+      "icon": "💥",
+      "color": "#9b5de5",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/wait-wait-wait-what-the-hell.mp3": {
+      "name": "Wait What the Hell",
+      "icon": "⁉️",
+      "color": "#ff6b4a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/we-are-charlie-aaah.mp3": {
+      "name": "We Are Charlie Aaah",
+      "icon": "🗣️",
+      "color": "#7bd389",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/we-are-charlie-kirk.mp3": {
+      "name": "We Are Charlie Kirk",
+      "icon": "🎙️",
+      "color": "#f9f871",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/what-da-dog-doin.mp3": {
+      "name": "What Da Dog Doin",
+      "icon": "🐶",
+      "color": "#ff7a1a",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/whatsapp-bass-boosted.mp3": {
+      "name": "WhatsApp Bass Boosted",
+      "icon": "📱",
+      "color": "#ff9f43",
+      "tags": [
+        "meme",
+        "loud"
+      ]
+    },
+    "Memes/why-did-u-redeem-it.mp3": {
+      "name": "Why Did U Redeem It",
+      "icon": "😡",
+      "color": "#ffcf5c",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/your-girlfriend-looks-like-my-mom.mp3": {
+      "name": "Your Girlfriend Looks Like My Mom",
+      "icon": "👩",
+      "color": "#2ee6a6",
+      "tags": [
+        "meme"
+      ]
+    },
+    "Memes/your-phone-linging-loud.mp3": {
+      "name": "Your Phone Linging",
+      "icon": "☎️",
+      "color": "#ff3d6e",
+      "tags": [
+        "meme",
+        "loud"
+      ]
     }
   }
 }

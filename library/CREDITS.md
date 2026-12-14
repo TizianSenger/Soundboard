@@ -1,7 +1,7 @@
 # Credits - the bundled sounds
 
-All sounds are real recordings from [Wikimedia Commons](https://commons.wikimedia.org), under free
-licenses (CC0, public domain or CC BY). They were shortened, faded out at the end, normalized in loudness and
+The sounds in Reactions/, Effects/ and Animals/ are real recordings from [Wikimedia Commons](https://commons.wikimedia.org),
+under free licenses (CC0, public domain or CC BY). They were shortened, faded out at the end, normalized in loudness and
 converted to MP3 for the soundboard.
 
 | Sound | Original file | Author | License |
@@ -43,3 +43,8 @@ converted to MP3 for the soundboard.
 | Animals / Goat | [Man bleats like goat or.ogg](https://commons.wikimedia.org/wiki/File:Man_bleats_like_goat_or.ogg) | stilgar | Public domain |
 | Animals / Meow | [Meow of a Siamese cat - freemaster2.wav](https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav) | freemaster2 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Animals / Cat Hiss | [Cat hissing - Zabuhailo.wav](https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav) | Zabuhailo | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+
+## Memes/
+
+The sounds in Memes/ were added by the project owner. They are not from Wikimedia Commons; the rights stay with their
+respective owners.
